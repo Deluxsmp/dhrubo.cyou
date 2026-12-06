@@ -3,27 +3,27 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>DHRUBO — Developer Portfolio | Dhrubo Pal (Itz_Dhrubo)</title>
-  
-  <!-- SEO & Social Sharing Metadata -->
-  <meta name="description" content="Official personal developer portfolio of Dhrubo Pal (Itz_Dhrubo). Developer, Creator & Digital Builder specializing in Websites, Discord Bots, and Dashboards." />
-  <meta name="keywords" content="Dhrubo Pal, Itz_Dhrubo, Developer Portfolio, Discord Bot Developer, Web Developer, Core Store, Vortex Tier, ZenfunMC" />
-  <meta name="author" content="Dhrubo Pal" />
-  <meta property="og:title" content="DHRUBO — Developer Portfolio" />
-  <meta property="og:description" content="Developer • Creator • Digital Builder. Turning ideas into functional and creative projects." />
-  <meta property="og:type" content="website" />
-  
-  <!-- Custom SVG Favicon -->
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%2309090b'/><text x='50%' y='54%' dominant-baseline='middle' text-anchor='middle' font-family='system-ui, sans-serif' font-weight='800' font-size='52' fill='%23ffffff'>D</text></svg>" />
+  <title>Dhrubo Pal (Itz_Dhrubo) — Digital Builder &amp; Systems Maker</title>
 
-  <!-- Google Fonts: Inter & JetBrains Mono -->
+  <!-- SEO & Social Sharing Metadata -->
+  <meta name="description" content="Personal portfolio of Dhrubo Pal (Itz_Dhrubo). Building websites, Discord bots, admin tools, and community infrastructure." />
+  <meta name="keywords" content="Dhrubo Pal, Itz_Dhrubo, Discord Bot Developer, Web Developer, Core Store, Vortex Tier, ZenfunMC" />
+  <meta name="author" content="Dhrubo Pal" />
+  <meta property="og:title" content="Dhrubo Pal — Digital Builder &amp; Systems Maker" />
+  <meta property="og:description" content="Websites, Discord bots, dashboards, and community systems built by Dhrubo Pal." />
+  <meta property="og:type" content="website" />
+
+  <!-- Dynamic Favicon (Updated live from Discord PFP when loaded) -->
+  <link id="dynamic-favicon" rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%231c120d'/><text x='50%' y='55%' dominant-baseline='middle' text-anchor='middle' font-family='system-ui,sans-serif' font-weight='800' font-size='50' fill='%23f59e0b'>D</text></svg>" />
+
+  <!-- Fonts: Space Grotesk, Plus Jakarta Sans & JetBrains Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
 
-  <!-- Tailwind CSS (CDN for zero-build portability) -->
+  <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
-  
+
   <!-- Lucide Icons -->
   <script src="https://unpkg.com/lucide@latest"></script>
 
@@ -32,15 +32,15 @@
       theme: {
         extend: {
           fontFamily: {
-            sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+            display: ['Space Grotesk', 'sans-serif'],
+            sans: ['Plus Jakarta Sans', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
             mono: ['JetBrains Mono', 'monospace'],
           },
           colors: {
-            obsidian: '#050507',
-            glass: 'rgba(255, 255, 255, 0.03)',
-            glassHover: 'rgba(255, 255, 255, 0.06)',
-            glassBorder: 'rgba(255, 255, 255, 0.09)',
-            discord: '#5865F2',
+            forge: '#0c0907',
+            surface: '#14100d',
+            amberforge: '#f59e0b',
+            copper: '#ea580c',
           }
         }
       }
@@ -49,466 +49,477 @@
 
   <style>
     :root {
-      --bg-color: #050507;
+      --bg: #0c0907;
+      --surface: #14100d;
+      --border: rgba(251, 191, 36, 0.14);
+      --accent: #f59e0b;
+      --accent-2: #ea580c;
+      --scroll-progress: 0%;
+    }
+
+    * {
+      box-sizing: border-box;
     }
 
     body {
-      background-color: var(--bg-color);
-      color: #f4f4f5;
-      font-family: 'Inter', sans-serif;
+      background-color: var(--bg);
+      color: #f5f2ed;
+      font-family: 'Plus Jakarta Sans', sans-serif;
       overflow-x: hidden;
       -webkit-font-smoothing: antialiased;
     }
 
-    /* Ambient Apple-Style Gradient Orbs (GPU Accelerated & Mobile Friendly) */
-    .ambient-orb {
+    h1, h2, h3, .font-display {
+      font-family: 'Space Grotesk', sans-serif;
+    }
+
+    /* Subtle architectural grid + warm copper top wash (no generic violet blur orbs) */
+    .forge-backdrop {
       position: fixed;
-      border-radius: 50%;
-      filter: blur(110px);
-      z-index: -1;
-      opacity: 0.45;
+      inset: 0;
+      z-index: -2;
       pointer-events: none;
-      will-change: transform;
-      animation: floatOrb 18s ease-in-out infinite alternate;
+      background-color: #0c0907;
+      background-image:
+        radial-gradient(ellipse 80% 45% at 50% -10%, rgba(245, 158, 11, 0.14), transparent 65%),
+        radial-gradient(circle at 88% 28%, rgba(234, 88, 12, 0.08), transparent 45%),
+        linear-gradient(to right, rgba(255, 248, 235, 0.03) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 248, 235, 0.03) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 56px 56px, 56px 56px;
     }
 
-    @keyframes floatOrb {
-      0% { transform: translate3d(0, 0, 0) scale(1); }
-      100% { transform: translate3d(30px, -40px, 0) scale(1.08); }
+    /* Top Scroll Reading Progress Bar */
+    #scroll-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 2px;
+      width: var(--scroll-progress);
+      background: linear-gradient(90deg, #ea580c, #f59e0b, #fde68a);
+      z-index: 60;
+      transition: width 0.08s linear;
     }
 
-    /* Frosted Glassmorphism Cards */
-    .glass-card {
-      background: linear-gradient(145deg, rgba(255, 255, 255, 0.045) 0%, rgba(255, 255, 255, 0.015) 100%);
-      backdrop-filter: blur(20px);
-      -webkit-backdrop-filter: blur(20px);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.45), inset 0 1px 0 0 rgba(255, 255, 255, 0.08);
-      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.35s ease, background 0.35s ease;
+    /* Tactile Panel Surface */
+    .panel {
+      background: rgba(20, 16, 13, 0.82);
+      border: 1px solid rgba(251, 191, 36, 0.13);
+      box-shadow: 0 12px 32px -12px rgba(0, 0, 0, 0.75);
+      transition: transform 0.28s cubic-bezier(0.2, 0.8, 0.2, 1), border-color 0.28s ease, box-shadow 0.28s ease;
     }
 
-    .glass-card:hover {
-      border-color: rgba(255, 255, 255, 0.18);
-      background: linear-gradient(145deg, rgba(255, 255, 255, 0.065) 0%, rgba(255, 255, 255, 0.025) 100%);
-      transform: translateY(-3px);
+    .panel:hover {
+      border-color: rgba(245, 158, 11, 0.36);
+      box-shadow: 0 18px 40px -14px rgba(234, 88, 12, 0.18);
     }
 
-    /* Floating Pill Navigation */
-    .glass-nav {
-      background: rgba(12, 12, 16, 0.72);
-      backdrop-filter: blur(24px);
-      -webkit-backdrop-filter: blur(24px);
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.6);
+    /* Kinetic Marquee Strip (Uncommon kinetic detail) */
+    .marquee-track {
+      display: flex;
+      width: max-content;
+      animation: marqueeScroll 28s linear infinite;
     }
 
-    /* Scroll Reveal Animations */
+    .marquee-track:hover {
+      animation-play-state: paused;
+    }
+
+    @keyframes marqueeScroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .marquee-track {
+        animation: none;
+        flex-wrap: wrap;
+        width: 100%;
+      }
+    }
+
+    /* Staggered Entrance & Section Switch Animation */
+    .view-enter {
+      animation: viewIn 0.36s cubic-bezier(0.2, 0.85, 0.25, 1) both;
+    }
+
+    @keyframes viewIn {
+      from {
+        opacity: 0;
+        transform: translateY(14px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
     .reveal {
       opacity: 0;
-      transform: translateY(24px);
-      transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1), transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+      transform: translateY(20px);
+      transition: opacity 0.6s cubic-bezier(0.2, 0.85, 0.25, 1), transform 0.6s cubic-bezier(0.2, 0.85, 0.25, 1);
     }
 
-    .reveal.active {
+    .reveal.shown {
       opacity: 1;
       transform: translateY(0);
     }
 
-    /* Premium Loading Overlay */
-    #loader {
-      position: fixed;
-      inset: 0;
-      background: #050507;
-      z-index: 9999;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      transition: opacity 0.5s ease, visibility 0.5s ease;
-    }
-
-    .loader-ring {
-      width: 48px;
-      height: 48px;
-      border-radius: 50%;
-      border: 2px solid rgba(255, 255, 255, 0.1);
-      border-top-color: #ffffff;
-      animation: spin 0.8s linear infinite;
-    }
-
-    @keyframes spin {
-      to { transform: rotate(360deg); }
-    }
-
-    /* Desktop Custom Cursor Glow */
-    @media (pointer: fine) {
-      #cursor-glow {
-        position: fixed;
-        width: 360px;
-        height: 360px;
-        border-radius: 50%;
-        background: radial-gradient(circle, rgba(99, 102, 241, 0.12) 0%, rgba(255, 255, 255, 0) 70%);
-        pointer-events: none;
-        transform: translate(-50%, -50%);
-        z-index: 1;
-        transition: opacity 0.3s ease;
-      }
+    /* Nav Pill Active State */
+    .nav-btn.is-active {
+      background: rgba(245, 158, 11, 0.16);
+      color: #fcd34d;
+      border-color: rgba(245, 158, 11, 0.35);
     }
 
     /* Custom Scrollbar */
     ::-webkit-scrollbar {
-      width: 8px;
+      width: 7px;
     }
     ::-webkit-scrollbar-track {
-      background: #050507;
+      background: #0c0907;
     }
     ::-webkit-scrollbar-thumb {
-      background: rgba(255, 255, 255, 0.15);
+      background: rgba(245, 158, 11, 0.25);
       border-radius: 999px;
     }
     ::-webkit-scrollbar-thumb:hover {
-      background: rgba(255, 255, 255, 0.28);
-    }
-
-    /* Active Navigation Link */
-    .nav-link.active {
-      color: #ffffff;
-      background: rgba(255, 255, 255, 0.1);
+      background: rgba(245, 158, 11, 0.45);
     }
   </style>
 </head>
-<body class="selection:bg-indigo-500/30 selection:text-white">
+<body class="selection:bg-amber-500/30 selection:text-amber-100">
 
   <!-- =====================================================================
-       CONFIGURATION & EASY EDIT DATA (UPDATE YOUR REAL ASSETS & LINKS HERE)
+       CONFIGURATION & EASY EDIT DATA
   ====================================================================== -->
   <script>
     const PORTFOLIO_CONFIG = {
       profile: {
         name: "Dhrubo Pal",
-        username: "Itz_Dhrubo",
-        tagline: "Developer • Creator • Digital Builder",
-        intro: "I'm a developer passionate about building websites, Discord bots and digital experiences. I love turning ideas into functional and creative projects.",
-        availableForProjects: true,
-        // Replace with your uploaded profile picture path (e.g., "./assets/dhrubo-avatar.png")
-        avatarUrl: "", 
+        handle: "@Itz_Dhrubo",
+        roleLine: "Web & Discord Bot Builder • Community Systems",
+        bio: "I build practical websites, custom Discord bots, control panels, and community setups—taking rough ideas from scratch to working tools people actually use every day.",
+        openForWork: true,
+        fallbackAvatarUrl: "" // Automatically overridden by Discord PFP via Lanyard if set below
       },
 
       discord: {
+        userId: "1450535112897855512",
         username: "dhrubo.prime",
         displayName: "Dhrubo Pal",
-        // Optional: Paste your numeric Discord User ID (e.g., "123456789012345678") to enable Lanyard live status & direct profile link
-        userId: "", 
-        // Replace with your real Discord avatar & banner image URLs if not using Lanyard
-        avatarUrl: "",
-        bannerUrl: "",
-        aboutMe: "Developer • Creator • Digital Builder. Building modern websites, custom Discord bots, and digital platforms.",
-        // Valid Discord link (Update with your numeric User ID: https://discord.com/users/YOUR_USER_ID)
-        profileUrl: "https://discord.com/app",
+        aboutMe: "Building websites, Discord bots, dashboards, and server systems for stores and communities.",
+        manualAvatarUrl: "", // Optional fallback if Lanyard API isn't reached
+        manualBannerUrl: ""
       },
+
+      stackStrip: [
+        "HTML5 & CSS3",
+        "JavaScript (ES6+)",
+        "Node.js",
+        "Discord.js",
+        "PHP",
+        "React",
+        "Bot Automation",
+        "Web Dashboards",
+        "Server Ops"
+      ],
 
       skills: {
         technologies: [
-          { name: "HTML", icon: "code-2", desc: "Semantic, accessible, and SEO-friendly web page architecture." },
-          { name: "CSS", icon: "palette", desc: "Modern responsive layouts, glassmorphism styling, and fluid animations." },
-          { name: "JavaScript", icon: "braces", desc: "Dynamic client-side interactivity, asynchronous logic, and API integration." },
-          { name: "PHP", icon: "server", desc: "Server-side web logic, form handling, and dynamic backend processing." },
-          { name: "Node.js", icon: "cpu", desc: "Scalable backend runtime for bots, APIs, and automated digital services." },
-          { name: "Discord.js", icon: "bot", desc: "Feature-rich custom Discord bots, slash commands, and event systems." },
-          { name: "React", icon: "layers", desc: "Component-based user interfaces with smooth state management." }
+          { name: "HTML", icon: "file-code-2", note: "Clean semantic structure & accessible markup." },
+          { name: "CSS", icon: "paintbrush", note: "Responsive grids, custom motion & crisp dark UIs." },
+          { name: "JavaScript", icon: "braces", note: "Interactive UI state, async logic & APIs." },
+          { name: "Node.js", icon: "cpu", note: "Event-driven backends, scripts & bot runtimes." },
+          { name: "Discord.js", icon: "bot", note: "Slash commands, tickets, role sync & moderation." },
+          { name: "PHP", icon: "database", note: "Server endpoints, form handling & backend glue." },
+          { name: "React", icon: "component", note: "Modular interfaces & interactive panels." }
         ],
         services: [
-          { name: "Website Development", icon: "globe", desc: "Custom, fast, and responsive websites tailored to modern design standards." },
-          { name: "Discord Bot Development", icon: "terminal", desc: "Automated moderation, utility, economy, and custom integration bots." },
-          { name: "Admin Dashboard Development", icon: "layout-dashboard", desc: "Clean control panels to manage servers, users, and digital platforms." },
-          { name: "Discord Server Management", icon: "shield-check", desc: "Complete server setup, role hierarchy, security, and community systems." },
-          { name: "UI/UX Design", icon: "sparkles", desc: "Minimal, intuitive, and visually refined interfaces focused on user flow." },
-          { name: "Digital Project Development", icon: "rocket", desc: "End-to-end execution from concept to deployment for digital products." }
+          { name: "Website Development", icon: "globe", note: "Fast, mobile-first sites for stores, creators & projects." },
+          { name: "Discord Bot Development", icon: "terminal-square", note: "Custom automation, ticket systems, logs & utility commands." },
+          { name: "Admin Dashboard Development", icon: "sliders-horizontal", note: "Control views for managing workflows, configs & activity." },
+          { name: "Discord Server Management", icon: "shield", note: "Permissions, channel architecture, anti-raid & staff flow." },
+          { name: "UI / UX Layout", icon: "layout", note: "Clear hierarchy, readable typography & low-friction flows." },
+          { name: "Digital Project Builds", icon: "wrench", note: "End-to-end setup from early prototype to live launch." }
         ]
       },
 
-      // Add or edit organizations freely without touching HTML layout
       experience: [
         {
           name: "CORE STORE",
           role: "Owner & Developer",
-          status: "Currently Working",
-          statusType: "active", // "active" | "former" | "confirm"
-          description: "Owner and developer of Core Store. Responsible for website development, store management, Discord bot systems and digital operations.",
-          // Replace with real logo path (e.g., "./assets/core-store-logo.png")
-          logoUrl: "", 
-          // Replace with real Discord invite or website link when ready
-          serverUrl: "", 
-          buttonLabel: "Visit Server"
+          status: "Active",
+          tone: "emerald",
+          summary: "Running and building across Core Store—handling web presence, store workflows, Discord bot systems, and day-to-day operations.",
+          logoUrl: "",
+          serverUrl: ""
         },
         {
           name: "VORTEX TIER",
           role: "Developer",
-          status: "Former Project",
-          statusType: "former",
-          description: "Worked on a Minecraft PvP tier-list project, including website development, Discord bot systems and community management.",
+          status: "Past Project",
+          tone: "zinc",
+          summary: "Built web pages, Discord bot features, and community tooling for a Minecraft PvP tier-list setup.",
           logoUrl: "",
-          serverUrl: "",
-          buttonLabel: "Visit Server"
+          serverUrl: ""
         },
         {
           name: "ZENFUNMC",
           role: "Administrator",
-          status: "Currently Working (Confirm Status)",
-          statusType: "confirm",
-          description: "Worked as an administrator, helping with server management and community operations.",
+          status: "Active • Verify Status",
+          tone: "amber",
+          summary: "Helped manage server administration, staff coordination, and community rules/operations.",
           logoUrl: "",
-          serverUrl: "",
-          buttonLabel: "Visit Server"
+          serverUrl: ""
         }
       ],
 
-      // Add real screenshots, live demo URLs, and GitHub links when ready
       projects: [
         {
-          title: "Core Store Platform",
+          id: "core-store-web",
+          title: "Core Store Web Platform",
           category: "Websites",
-          description: "Digital storefront and operational web platform built for Core Store, integrating automated workflows and clean user navigation.",
-          technologies: ["HTML", "CSS", "JavaScript", "PHP", "Node.js"],
-          thumbnailUrl: "", // Replace with real screenshot path
-          liveUrl: "",      // Replace with real live demo URL
-          githubUrl: "",    // Replace with real GitHub repo URL
-          details: "Developed and maintained the web presence, automated product delivery workflows, and integrated Discord-based store operations."
+          year: "2025–2026",
+          shortDesc: "Storefront and operational web pages built for Core Store with clear navigation and mobile layout support.",
+          fullDesc: "Designed and built web pages supporting Core Store's digital catalog, customer guidance, and streamlined handoff into Discord-based support and order workflows.",
+          stack: ["HTML", "CSS", "JavaScript", "PHP"],
+          thumbnailUrl: "",
+          liveUrl: "",
+          repoUrl: ""
         },
         {
-          title: "Core Store Management Bot",
+          id: "core-store-bot",
+          title: "Core Store Support & Ticket Bot",
           category: "Discord Bots",
-          description: "Custom Discord bot system handling store tickets, automated customer support, role synchronization, and logging.",
-          technologies: ["Node.js", "Discord.js", "JavaScript"],
+          year: "2025–2026",
+          shortDesc: "Custom Discord.js bot handling support tickets, transcripts, staff actions, and automated server notifications.",
+          fullDesc: "Built slash commands, interactive buttons/modals, ticket routing, and logging channels so store staff can resolve customer requests without manual clutter.",
+          stack: ["Node.js", "Discord.js", "JavaScript"],
           thumbnailUrl: "",
           liveUrl: "",
-          githubUrl: "",
-          details: "Engineered slash-command driven ticket management, order tracking utilities, and staff moderation tools."
+          repoUrl: ""
         },
         {
-          title: "Vortex Tier — PvP Tier List System",
+          id: "vortex-tier-hub",
+          title: "Vortex Tier — PvP Ranking System",
           category: "Websites",
-          description: "Web platform and ranking interface created for a Minecraft PvP tier-list community with synchronized Discord operations.",
-          technologies: ["HTML", "CSS", "JavaScript", "Discord.js"],
+          year: "2025",
+          shortDesc: "Web interface and Discord bot integration for organizing Minecraft PvP tier lists and player records.",
+          fullDesc: "Created a structured tier-list display paired with bot commands to keep player tiers, test results, and community updates easy to browse.",
+          stack: ["HTML", "CSS", "JavaScript", "Discord.js"],
           thumbnailUrl: "",
           liveUrl: "",
-          githubUrl: "",
-          details: "Built the tier-list showcase interface alongside custom Discord bot commands to streamline player testing and tier updates."
+          repoUrl: ""
         },
         {
-          title: "Server Operations Control Panel",
+          id: "ops-control-panel",
+          title: "Server & Bot Control Panel",
           category: "Dashboards",
-          description: "Modular administrative dashboard concept designed for monitoring Discord bot status, logs, and community configurations.",
-          technologies: ["React", "JavaScript", "Node.js", "CSS"],
+          year: "2026",
+          shortDesc: "Dashboard interface for checking bot modules, toggling settings, and reviewing operational activity.",
+          fullDesc: "Focused on clean card density, keyboard/touch usability, and clear status states so administrators can inspect configurations at a glance.",
+          stack: ["React", "JavaScript", "Node.js", "CSS"],
           thumbnailUrl: "",
           liveUrl: "",
-          githubUrl: "",
-          details: "Focused on clean glassmorphic UI components, responsive mobile access, and structured permission controls."
+          repoUrl: ""
         },
         {
-          title: "Community Automation & Server Architecture",
+          id: "community-infra",
+          title: "Community Server & Role Automation",
           category: "Other Digital Projects",
-          description: "Complete Discord community infrastructure including verification systems, security permissions, and automated role workflows.",
-          technologies: ["Discord.js", "Node.js"],
+          year: "2025–2026",
+          shortDesc: "Full Discord server structure with verification gates, role permissions, auto-moderation, and staff channels.",
+          fullDesc: "Structured channels, permission matrices, onboarding flows, and automated moderation rules for active gaming and digital communities.",
+          stack: ["Discord.js", "Node.js"],
           thumbnailUrl: "",
           liveUrl: "",
-          githubUrl: "",
-          details: "Designed scalable channel structures, anti-raid safeguards, and staff workflow automations for gaming and store communities."
+          repoUrl: ""
         }
       ],
 
-      socials: {
-        discordUrl: "https://discord.com/app", // Update to https://discord.com/users/YOUR_NUMERIC_ID
-        email: "contact@yourdomain.com",     // Replace with your real email address
-        facebookUrl: "",                     // Replace with your real Facebook profile URL
-        githubUrl: ""                        // Replace with your real GitHub profile URL
-      },
-
-      // Real Form Backend: Get a free access key at https://web3forms.com/ using your email
-      contactForm: {
-        web3formsAccessKey: "" // Paste your Web3Forms Access Key here to activate live email delivery
+      contact: {
+        email: "contact@yourdomain.com",
+        facebookUrl: "",
+        githubUrl: "",
+        web3formsAccessKey: "" // Paste Web3Forms key here for live email sending
       }
     };
   </script>
 
-  <!-- Loading Screen -->
-  <div id="loader" aria-hidden="true">
-    <div class="flex flex-col items-center gap-4">
-      <div class="loader-ring"></div>
-      <span class="font-mono text-xs tracking-[0.25em] text-zinc-400 uppercase">DHRUBO</span>
-    </div>
-  </div>
+  <!-- Scroll Progress Bar -->
+  <div id="scroll-progress" aria-hidden="true"></div>
 
-  <!-- Desktop Cursor Glow -->
-  <div id="cursor-glow" class="hidden md:block"></div>
-
-  <!-- Ambient Gradient Lighting -->
-  <div class="ambient-orb w-[420px] h-[420px] bg-indigo-600/25 top-[-80px] left-[-100px]"></div>
-  <div class="ambient-orb w-[380px] h-[380px] bg-sky-500/15 bottom-[15%] right-[-90px]" style="animation-delay: -6s;"></div>
-  <div class="ambient-orb w-[320px] h-[320px] bg-purple-600/15 top-[45%] left-[35%]" style="animation-delay: -11s;"></div>
+  <!-- Background -->
+  <div class="forge-backdrop" aria-hidden="true"></div>
 
   <!-- =====================================================================
-       FLOATING NAVIGATION BAR
+       TOP NAVIGATION BAR (Single-page view + jump support)
   ====================================================================== -->
-  <header class="fixed top-4 inset-x-0 z-50 px-4">
-    <nav class="glass-nav max-w-5xl mx-auto rounded-full px-4 sm:px-6 py-2.5 flex items-center justify-between" aria-label="Primary Navigation">
-      <!-- Brand Logo -->
-      <a href="#home" class="flex items-center gap-2.5 group">
-        <div class="w-8 h-8 rounded-full bg-white text-black font-bold text-sm flex items-center justify-center tracking-tighter group-hover:scale-105 transition-transform">
-          D
+  <header class="sticky top-0 z-40 border-b border-amber-500/10 bg-[#0c0907]/85 backdrop-blur-xl">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+
+      <!-- Brand Identity with Live Discord PFP -->
+      <button type="button" data-nav="home" class="flex items-center gap-3 text-left group">
+        <div id="nav-avatar" class="w-9 h-9 rounded-xl bg-amber-500/15 border border-amber-400/30 overflow-hidden flex items-center justify-center text-amber-300 font-display font-bold text-sm shrink-0 group-hover:border-amber-400 transition-colors">
+          DP
         </div>
-        <span class="font-semibold tracking-tight text-sm sm:text-base text-white">DHRUBO</span>
-      </a>
+        <div class="leading-tight">
+          <div class="font-display font-bold text-sm sm:text-base text-white tracking-tight">Dhrubo Pal</div>
+          <div class="font-mono text-[11px] text-amber-300/80">Itz_Dhrubo</div>
+        </div>
+      </button>
 
-      <!-- Desktop Navigation Links -->
-      <div class="hidden md:flex items-center gap-1 text-xs font-medium text-zinc-400">
-        <a href="#home" class="nav-link active px-3.5 py-1.5 rounded-full hover:text-white transition-colors">Home</a>
-        <a href="#about" class="nav-link px-3.5 py-1.5 rounded-full hover:text-white transition-colors">About</a>
-        <a href="#skills" class="nav-link px-3.5 py-1.5 rounded-full hover:text-white transition-colors">Skills</a>
-        <a href="#experience" class="nav-link px-3.5 py-1.5 rounded-full hover:text-white transition-colors">Experience</a>
-        <a href="#projects" class="nav-link px-3.5 py-1.5 rounded-full hover:text-white transition-colors">Projects</a>
-        <a href="#contact" class="nav-link px-3.5 py-1.5 rounded-full hover:text-white transition-colors">Contact</a>
-      </div>
+      <!-- Desktop Navigation -->
+      <nav class="hidden md:flex items-center gap-1" aria-label="Main Navigation">
+        <button type="button" data-nav="home" class="nav-btn is-active px-3.5 py-1.5 rounded-lg border border-transparent text-xs font-medium text-stone-300 hover:text-white transition-all">Overview</button>
+        <button type="button" data-nav="about" class="nav-btn px-3.5 py-1.5 rounded-lg border border-transparent text-xs font-medium text-stone-300 hover:text-white transition-all">About</button>
+        <button type="button" data-nav="skills" class="nav-btn px-3.5 py-1.5 rounded-lg border border-transparent text-xs font-medium text-stone-300 hover:text-white transition-all">Skills</button>
+        <button type="button" data-nav="experience" class="nav-btn px-3.5 py-1.5 rounded-lg border border-transparent text-xs font-medium text-stone-300 hover:text-white transition-all">Experience</button>
+        <button type="button" data-nav="work" class="nav-btn px-3.5 py-1.5 rounded-lg border border-transparent text-xs font-medium text-stone-300 hover:text-white transition-all">Work</button>
+        <button type="button" data-nav="contact" class="nav-btn px-3.5 py-1.5 rounded-lg border border-transparent text-xs font-medium text-stone-300 hover:text-white transition-all">Contact</button>
+      </nav>
 
-      <!-- Right Action: Discord Shortcut & Mobile Menu Trigger -->
+      <!-- Right Actions: Discord DM + Mobile Drawer Button -->
       <div class="flex items-center gap-2">
-        <a href="#discord-card" class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#5865F2]/15 hover:bg-[#5865F2]/25 border border-[#5865F2]/30 text-xs font-medium text-indigo-200 transition-all">
-          <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994.021-.041.001-.09-.041-.106a13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.061 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.028z"/></svg>
-          <span class="hidden sm:inline">dhrubo.prime</span>
-          <span class="sm:hidden">Discord</span>
+        <a href="https://discord.com/users/1450535112897855512" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-400 text-stone-950 font-semibold text-xs transition-colors">
+          <i data-lucide="message-circle" class="w-3.5 h-3.5"></i>
+          <span>Discord</span>
         </a>
-
-        <button id="mobile-menu-btn" class="md:hidden p-2 rounded-full text-zinc-300 hover:text-white hover:bg-white/10 transition-colors" aria-label="Toggle Menu" aria-expanded="false">
+        <button id="mobile-toggle" type="button" aria-label="Open menu" aria-expanded="false" class="md:hidden p-2 rounded-lg border border-amber-500/20 text-stone-200 hover:bg-white/5">
           <i data-lucide="menu" class="w-4 h-4"></i>
         </button>
       </div>
-    </nav>
+    </div>
 
-    <!-- Mobile Dropdown Menu -->
-    <div id="mobile-menu" class="hidden md:hidden glass-card max-w-5xl mx-auto mt-2 rounded-3xl p-4 flex flex-col gap-1 text-sm font-medium text-zinc-300">
-      <a href="#home" class="mobile-nav-link px-4 py-2.5 rounded-2xl hover:bg-white/10 hover:text-white">Home</a>
-      <a href="#about" class="mobile-nav-link px-4 py-2.5 rounded-2xl hover:bg-white/10 hover:text-white">About</a>
-      <a href="#skills" class="mobile-nav-link px-4 py-2.5 rounded-2xl hover:bg-white/10 hover:text-white">Skills</a>
-      <a href="#experience" class="mobile-nav-link px-4 py-2.5 rounded-2xl hover:bg-white/10 hover:text-white">Experience</a>
-      <a href="#projects" class="mobile-nav-link px-4 py-2.5 rounded-2xl hover:bg-white/10 hover:text-white">Projects</a>
-      <a href="#contact" class="mobile-nav-link px-4 py-2.5 rounded-2xl hover:bg-white/10 hover:text-white">Contact</a>
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobile-drawer" class="hidden md:hidden border-t border-amber-500/10 bg-[#120e0b] px-4 py-3 space-y-1">
+      <button type="button" data-nav="home" class="mobile-nav-btn w-full text-left px-3 py-2.5 rounded-lg text-sm font-medium text-stone-200 hover:bg-amber-500/10">Overview</button>
+      <button type="button" data-nav="about" class="mobile-nav-btn w-full text-left px-3 py-2.5 rounded-lg text-sm font-medium text-stone-200 hover:bg-amber-500/10">About</button>
+      <button type="button" data-nav="skills" class="mobile-nav-btn w-full text-left px-3 py-2.5 rounded-lg text-sm font-medium text-stone-200 hover:bg-amber-500/10">Skills</button>
+      <button type="button" data-nav="experience" class="mobile-nav-btn w-full text-left px-3 py-2.5 rounded-lg text-sm font-medium text-stone-200 hover:bg-amber-500/10">Experience</button>
+      <button type="button" data-nav="work" class="mobile-nav-btn w-full text-left px-3 py-2.5 rounded-lg text-sm font-medium text-stone-200 hover:bg-amber-500/10">Work &amp; Projects</button>
+      <button type="button" data-nav="contact" class="mobile-nav-btn w-full text-left px-3 py-2.5 rounded-lg text-sm font-medium text-stone-200 hover:bg-amber-500/10">Contact</button>
     </div>
   </header>
 
-  <main class="max-w-5xl mx-auto px-4 sm:px-6 pt-28 sm:pt-36 pb-20 space-y-28 sm:space-y-36">
+  <!-- =====================================================================
+       MAIN CONTENT AREA
+  ====================================================================== -->
+  <main class="max-w-6xl mx-auto px-4 sm:px-6 pt-8 sm:pt-12 pb-20">
 
-    <!-- =====================================================================
-         HERO SECTION & DISCORD PROFILE INTEGRATION
-    ====================================================================== -->
-    <section id="home" class="scroll-mt-32">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
-        
-        <!-- Left Hero Content -->
-        <div class="lg:col-span-7 space-y-6 reveal active">
-          <!-- Status & Username Pill -->
-          <div class="flex flex-wrap items-center gap-2.5">
-            <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full glass-card text-xs font-medium text-emerald-300 border-emerald-500/20">
-              <span class="relative flex h-2 w-2">
-                <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-                <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-400"></span>
-              </span>
-              Available for Projects
-            </span>
-            <span class="px-3.5 py-1.5 rounded-full glass-card font-mono text-xs text-zinc-400">
-              @Itz_Dhrubo
-            </span>
+    <!-- Quick View Switcher Bar (Makes switching sections feel instant & clear on both mobile and desktop) -->
+    <div class="flex flex-wrap items-center justify-between gap-3 mb-8 pb-4 border-b border-stone-800/80">
+      <div class="flex items-center gap-2 text-xs font-mono text-stone-400">
+        <span class="inline-block w-2 h-2 rounded-full bg-amber-400"></span>
+        <span>VIEW:</span>
+        <span id="active-view-label" class="text-amber-300 uppercase">Overview</span>
+      </div>
+      <div class="flex flex-wrap gap-1.5">
+        <button type="button" data-nav="home" class="chip-nav px-3 py-1 rounded-md text-xs font-medium bg-amber-500/15 text-amber-300 border border-amber-500/30">All / Overview</button>
+        <button type="button" data-nav="work" class="chip-nav px-3 py-1 rounded-md text-xs font-medium bg-stone-900 text-stone-300 hover:text-white border border-stone-800">Work Only</button>
+        <button type="button" data-nav="skills" class="chip-nav px-3 py-1 rounded-md text-xs font-medium bg-stone-900 text-stone-300 hover:text-white border border-stone-800">Skills</button>
+        <button type="button" data-nav="contact" class="chip-nav px-3 py-1 rounded-md text-xs font-medium bg-stone-900 text-stone-300 hover:text-white border border-stone-800">Contact</button>
+      </div>
+    </div>
+
+    <!-- ==================== SECTION: HERO & DISCORD ==================== -->
+    <section id="section-home" data-section="home" class="page-section view-enter mb-16 sm:mb-24">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-7 items-start">
+
+        <!-- Left Column: Intro & CTAs -->
+        <div class="lg:col-span-7 space-y-6">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500/10 border border-amber-400/25 text-xs font-medium text-amber-200">
+            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+            <span>Open for Websites, Discord Bots &amp; Collabs</span>
           </div>
 
-          <!-- Profile Header -->
-          <div class="flex items-center gap-4 sm:gap-5">
-            <div id="hero-avatar-container" class="relative w-16 h-16 sm:w-20 sm:h-20 rounded-2xl overflow-hidden glass-card flex items-center justify-center shrink-0 border border-white/15">
-              <!-- Populated dynamically from PORTFOLIO_CONFIG.profile.avatarUrl -->
+          <div class="flex items-center gap-4">
+            <div id="hero-pfp" class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-stone-900 border border-amber-400/30 overflow-hidden flex items-center justify-center font-display font-bold text-xl text-amber-300 shrink-0">
+              DP
             </div>
             <div>
-              <h1 class="text-3xl sm:text-5xl font-bold tracking-tight text-white">
-                Dhrubo Pal
-              </h1>
-              <p id="animated-subtitle" class="text-sm sm:text-base font-medium text-indigo-300 mt-1 min-h-[24px]">
-                Developer • Creator • Digital Builder
-              </p>
+              <p class="font-mono text-xs text-amber-400">Itz_Dhrubo</p>
+              <h1 class="text-3xl sm:text-5xl font-bold text-white tracking-tight mt-0.5">Dhrubo Pal</h1>
             </div>
           </div>
 
-          <!-- Introduction Text -->
-          <p class="text-zinc-300 text-base sm:text-lg leading-relaxed max-w-xl">
-            I'm a developer passionate about building websites, Discord bots and digital experiences. I love turning ideas into functional and creative projects.
+          <p id="kinetic-role" class="font-display text-lg sm:text-xl font-medium text-amber-200/90">
+            Web &amp; Discord Bot Builder • Community Systems
           </p>
 
-          <!-- Primary CTA Buttons -->
-          <div class="flex flex-wrap items-center gap-3 pt-2">
-            <a href="#projects" class="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-white text-black font-semibold text-sm hover:bg-zinc-200 transition-all shadow-lg shadow-white/10">
-              <span>View My Work</span>
-              <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
-            </a>
-            <a href="#contact" class="inline-flex items-center gap-2 px-6 py-3 rounded-full glass-card text-white font-medium text-sm hover:bg-white/10 transition-all">
-              <span>Contact Me</span>
-            </a>
-            <a id="hero-discord-btn" href="#discord-card" class="inline-flex items-center gap-2 px-4 py-3 rounded-full glass-card text-zinc-300 hover:text-white text-sm transition-all" aria-label="Discord Profile Shortcut">
-              <svg class="w-4 h-4 fill-current text-[#5865F2]" viewBox="0 0 24 24"><path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994.021-.041.001-.09-.041-.106a13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.061 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.028z"/></svg>
-              <span>Discord</span>
-            </a>
+          <p class="text-stone-300 text-sm sm:text-base leading-relaxed max-w-2xl">
+            I build practical websites, custom Discord bots, control panels, and community setups—taking rough ideas from scratch to working tools people actually use every day.
+          </p>
+
+          <!-- Clicking Work / Projects opens the Work section smoothly on the same page -->
+          <div class="flex flex-wrap items-center gap-3 pt-1">
+            <button type="button" data-nav="work" class="magnetic-btn inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-amber-500 hover:bg-amber-400 text-stone-950 font-semibold text-sm transition-colors">
+              <span>Explore Work</span>
+              <i data-lucide="arrow-right" class="w-4 h-4"></i>
+            </button>
+            <button type="button" data-nav="contact" class="magnetic-btn inline-flex items-center gap-2 px-5 py-3 rounded-xl panel text-stone-100 hover:text-amber-300 font-medium text-sm">
+              <span>Get in Touch</span>
+            </button>
+          </div>
+
+          <!-- Quick Stats Row -->
+          <div class="grid grid-cols-3 gap-3 pt-2">
+            <div class="panel rounded-xl p-3.5">
+              <div class="font-mono text-lg sm:text-xl font-semibold text-amber-300">7+</div>
+              <div class="text-xs text-stone-400 mt-0.5">Core Stack Tools</div>
+            </div>
+            <div class="panel rounded-xl p-3.5">
+              <div class="font-mono text-lg sm:text-xl font-semibold text-amber-300">3</div>
+              <div class="text-xs text-stone-400 mt-0.5">Orgs &amp; Teams</div>
+            </div>
+            <div class="panel rounded-xl p-3.5">
+              <div class="font-mono text-lg sm:text-xl font-semibold text-amber-300">5</div>
+              <div class="text-xs text-stone-400 mt-0.5">Featured Builds</div>
+            </div>
           </div>
         </div>
 
-        <!-- Right Hero: Premium Discord Profile Card -->
-        <div id="discord-card" class="lg:col-span-5 reveal active">
-          <div class="glass-card rounded-3xl overflow-hidden border border-white/10">
-            <!-- Discord Profile Banner -->
-            <div id="discord-banner" class="h-24 bg-gradient-to-r from-[#5865F2]/40 via-indigo-900/50 to-zinc-900 relative bg-cover bg-center">
-              <div class="absolute top-3 right-3 px-2.5 py-1 rounded-full bg-black/50 backdrop-blur-md border border-white/10 flex items-center gap-1.5 text-[11px] font-medium text-zinc-200">
-                <svg class="w-3.5 h-3.5 fill-current text-[#5865F2]" viewBox="0 0 24 24"><path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994.021-.041.001-.09-.041-.106a13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.061 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.028z"/></svg>
-                <span>Discord Profile</span>
-              </div>
+        <!-- Right Column: Discord Live Card (ID: 1450535112897855512) -->
+        <div class="lg:col-span-5">
+          <div class="panel rounded-2xl overflow-hidden">
+            <div id="dc-banner" class="h-24 bg-gradient-to-r from-amber-600/35 via-orange-700/25 to-stone-900 bg-cover bg-center p-3.5 flex items-start justify-between">
+              <span class="px-2.5 py-1 rounded-md bg-black/55 border border-white/10 font-mono text-[11px] text-amber-200">
+                ID: 1450535112897855512
+              </span>
+              <span id="dc-presence-pill" class="px-2.5 py-1 rounded-md bg-black/55 border border-white/10 font-mono text-[11px] text-stone-300 flex items-center gap-1.5">
+                <span id="dc-dot" class="w-2 h-2 rounded-full bg-stone-500"></span>
+                <span id="dc-presence-text">Discord</span>
+              </span>
             </div>
 
-            <!-- Discord Avatar & Details -->
-            <div class="px-6 pb-6 relative">
-              <div class="flex items-end justify-between -mt-10 mb-4">
-                <div class="relative">
-                  <div id="discord-avatar-box" class="w-20 h-20 rounded-full bg-zinc-900 border-4 border-[#0d0d11] overflow-hidden flex items-center justify-center">
-                    <!-- Populated via JS -->
-                  </div>
-                  <!-- Status Badge (Only renders live status if valid Lanyard ID is configured; otherwise neutral indicator) -->
-                  <span id="discord-status-dot" title="Discord Status" class="hidden absolute bottom-1 right-1 w-4 h-4 rounded-full border-[3px] border-[#0d0d11] bg-zinc-500"></span>
+            <div class="px-5 pb-5">
+              <div class="flex items-end justify-between -mt-10 mb-3">
+                <div id="dc-avatar" class="w-20 h-20 rounded-2xl bg-stone-900 border-4 border-[#14100d] overflow-hidden flex items-center justify-center font-display font-bold text-xl text-amber-300">
+                  DP
                 </div>
-
-                <!-- Copy Username Button -->
-                <button id="copy-discord-btn" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-medium text-zinc-200 transition-colors">
+                <button id="copy-handle-btn" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-stone-900 hover:bg-stone-800 border border-amber-500/20 text-xs font-medium text-amber-200 transition-colors">
                   <i data-lucide="copy" class="w-3.5 h-3.5"></i>
-                  <span id="copy-discord-text">Copy Username</span>
+                  <span id="copy-handle-label">dhrubo.prime</span>
                 </button>
               </div>
 
-              <!-- Name & Username -->
-              <div class="mb-3">
-                <div class="flex items-center gap-2">
-                  <h2 id="discord-display-name" class="text-lg font-bold text-white">Dhrubo Pal</h2>
-                  <span id="discord-live-badge" class="hidden text-[11px] font-mono px-2 py-0.5 rounded-full bg-white/5 text-zinc-300 border border-white/10"></span>
-                </div>
-                <p id="discord-username-text" class="font-mono text-xs text-zinc-400">dhrubo.prime</p>
-              </div>
+              <h2 id="dc-name" class="font-display text-lg font-bold text-white">Dhrubo Pal</h2>
+              <p id="dc-user" class="font-mono text-xs text-stone-400">dhrubo.prime</p>
 
-              <!-- About Me Box -->
-              <div class="p-3.5 rounded-2xl bg-black/40 border border-white/5 mb-4">
-                <span class="block text-[10px] font-semibold uppercase tracking-wider text-zinc-500 mb-1">About Me</span>
-                <p id="discord-about-text" class="text-xs text-zinc-300 leading-relaxed">
-                  Developer • Creator • Digital Builder. Building modern websites, custom Discord bots, and digital platforms.
-                </p>
-              </div>
+              <div id="dc-activity-box" class="hidden mt-3 p-2.5 rounded-xl bg-amber-500/10 border border-amber-500/20 text-xs text-amber-100"></div>
 
-              <!-- Action Buttons -->
-              <div class="grid grid-cols-2 gap-2.5">
-                <a id="open-discord-btn" href="https://discord.com/app" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-medium text-white transition-all">
-                  <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+              <p class="mt-3 p-3 rounded-xl bg-black/35 border border-stone-800/80 text-xs text-stone-300 leading-relaxed">
+                Building websites, Discord bots, dashboards, and server systems for stores and communities.
+              </p>
+
+              <div class="grid grid-cols-2 gap-2.5 mt-4">
+                <a href="https://discord.com/users/1450535112897855512" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl bg-stone-900 hover:bg-stone-800 border border-stone-700/80 text-xs font-medium text-white transition-colors">
+                  <i data-lucide="user-check" class="w-3.5 h-3.5 text-amber-400"></i>
                   <span>Open Profile</span>
                 </a>
-                <a id="message-discord-btn" href="https://discord.com/app" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-[#5865F2] hover:bg-[#4752C4] text-xs font-semibold text-white transition-all shadow-lg shadow-[#5865F2]/25">
-                  <i data-lucide="message-square" class="w-3.5 h-3.5"></i>
-                  <span>Message Me</span>
+                <a href="https://discord.com/users/1450535112897855512" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-xs font-semibold text-stone-950 transition-colors">
+                  <i data-lucide="send" class="w-3.5 h-3.5"></i>
+                  <span>Message on Discord</span>
                 </a>
               </div>
             </div>
@@ -516,172 +527,127 @@
         </div>
 
       </div>
+
+      <!-- Kinetic Stack Marquee Bar -->
+      <div class="mt-10 panel rounded-xl py-3 overflow-hidden">
+        <div class="marquee-track font-mono text-xs text-amber-200/80" id="stack-marquee"></div>
+      </div>
     </section>
 
-    <!-- =====================================================================
-         ABOUT ME SECTION
-    ====================================================================== -->
-    <section id="about" class="scroll-mt-28 reveal">
-      <div class="glass-card rounded-3xl p-7 sm:p-10 relative overflow-hidden">
-        <div class="max-w-3xl space-y-5">
-          <div class="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-indigo-300">
-            <i data-lucide="user" class="w-3.5 h-3.5"></i>
-            <span>Introduction</span>
-          </div>
-          <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-white">About Me</h2>
-          <div class="space-y-4 text-zinc-300 text-sm sm:text-base leading-relaxed">
-            <p>
-              I'm <strong class="text-white font-semibold">Dhrubo Pal</strong>, also known as <span class="font-mono text-indigo-300">Itz_Dhrubo</span>. I'm a young developer passionate about web development, Discord bots and building digital projects.
+    <!-- ==================== SECTION: ABOUT ==================== -->
+    <section id="section-about" data-section="about" class="page-section reveal mb-16 sm:mb-24">
+      <div class="panel rounded-2xl p-6 sm:p-9">
+        <div class="flex flex-col md:flex-row md:items-start justify-between gap-6">
+          <div class="max-w-3xl space-y-4">
+            <span class="font-mono text-xs uppercase tracking-wider text-amber-400">01 / About</span>
+            <h2 class="text-2xl sm:text-3xl font-bold text-white">About Dhrubo Pal</h2>
+            <p class="text-stone-300 text-sm sm:text-base leading-relaxed">
+              I'm <strong class="text-white">Dhrubo Pal</strong> (<span class="font-mono text-amber-300">Itz_Dhrubo</span>)—a developer focused on building websites, Discord bots, and digital systems that solve real problems cleanly.
             </p>
-            <p>
-              I enjoy creating modern websites, developing custom Discord bots, managing digital platforms and exploring new technologies.
-            </p>
-            <p>
-              My goal is to improve my development skills, build meaningful projects and become a successful developer.
+            <p class="text-stone-300 text-sm sm:text-base leading-relaxed">
+              Whether I'm setting up a storefront flow, writing Discord.js commands and ticket automations, or organizing community servers, I care most about reliability, clarity, and shipping things that work smoothly on both desktop and phone.
             </p>
           </div>
+          <div class="md:w-64 shrink-0 p-4 rounded-xl bg-black/35 border border-amber-500/15 space-y-2 text-xs">
+            <div class="font-mono text-amber-300 uppercase">Current Focus</div>
+            <p class="text-stone-300 leading-relaxed">Sharpening full-stack web workflows, custom bot architecture, and clean admin interfaces.</p>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- =====================================================================
-         MY SKILLS & EXPERTISE
-    ====================================================================== -->
-    <section id="skills" class="scroll-mt-28 space-y-10 reveal">
-      <div class="space-y-2">
-        <div class="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-indigo-300">
-          <i data-lucide="cpu" class="w-3.5 h-3.5"></i>
-          <span>Capabilities</span>
+    <!-- ==================== SECTION: SKILLS ==================== -->
+    <section id="section-skills" data-section="skills" class="page-section reveal mb-16 sm:mb-24 space-y-8">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+        <div>
+          <span class="font-mono text-xs uppercase tracking-wider text-amber-400">02 / Skills &amp; Services</span>
+          <h2 class="text-2xl sm:text-3xl font-bold text-white mt-1">Tools &amp; Capabilities</h2>
         </div>
-        <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-white">My Skills &amp; Expertise</h2>
-        <p class="text-sm text-zinc-400 max-w-xl">Core technologies and specialized digital services I work with.</p>
+        <p class="text-xs sm:text-sm text-stone-400">Technologies I code with and hands-on services I deliver.</p>
       </div>
 
-      <!-- Technologies Grid -->
-      <div class="space-y-4">
-        <h3 class="text-xs font-mono uppercase tracking-wider text-zinc-400">Technologies</h3>
-        <div id="tech-skills-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-          <!-- Rendered dynamically from PORTFOLIO_CONFIG.skills.technologies -->
-        </div>
-      </div>
+      <!-- Technologies -->
+      <div id="tech-list" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5"></div>
 
-      <!-- Services & Expertise Grid -->
-      <div class="space-y-4 pt-2">
-        <h3 class="text-xs font-mono uppercase tracking-wider text-zinc-400">Services &amp; Expertise</h3>
-        <div id="service-skills-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-          <!-- Rendered dynamically from PORTFOLIO_CONFIG.skills.services -->
-        </div>
-      </div>
+      <!-- Services -->
+      <div id="service-list" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5"></div>
     </section>
 
-    <!-- =====================================================================
-         MY WORKING PLACES & EXPERIENCE
-    ====================================================================== -->
-    <section id="experience" class="scroll-mt-28 space-y-8 reveal">
-      <div class="space-y-2">
-        <div class="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-indigo-300">
-          <i data-lucide="briefcase" class="w-3.5 h-3.5"></i>
-          <span>Organizations</span>
-        </div>
-        <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-white">Organizations I've Worked With</h2>
-        <p class="text-sm text-zinc-400 max-w-xl">Communities, stores, and platforms where I have built systems and led operations.</p>
+    <!-- ==================== SECTION: EXPERIENCE ==================== -->
+    <section id="section-experience" data-section="experience" class="page-section reveal mb-16 sm:mb-24 space-y-6">
+      <div>
+        <span class="font-mono text-xs uppercase tracking-wider text-amber-400">03 / Experience</span>
+        <h2 class="text-2xl sm:text-3xl font-bold text-white mt-1">Teams &amp; Communities</h2>
       </div>
 
-      <div id="experience-grid" class="grid grid-cols-1 md:grid-cols-3 gap-5">
-        <!-- Rendered dynamically from PORTFOLIO_CONFIG.experience -->
-      </div>
+      <div id="experience-list" class="grid grid-cols-1 md:grid-cols-3 gap-4"></div>
     </section>
 
-    <!-- =====================================================================
-         MY PROJECTS
-    ====================================================================== -->
-    <section id="projects" class="scroll-mt-28 space-y-8 reveal">
+    <!-- ==================== SECTION: WORK / PROJECTS ==================== -->
+    <section id="section-work" data-section="work" class="page-section reveal mb-16 sm:mb-24 space-y-6">
       <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-        <div class="space-y-2">
-          <div class="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-indigo-300">
-            <i data-lucide="folder-git-2" class="w-3.5 h-3.5"></i>
-            <span>Portfolio</span>
-          </div>
-          <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-white">My Projects</h2>
-          <p class="text-sm text-zinc-400">Selected websites, Discord bots, dashboards, and digital systems.</p>
+        <div>
+          <span class="font-mono text-xs uppercase tracking-wider text-amber-400">04 / Work</span>
+          <h2 class="text-2xl sm:text-3xl font-bold text-white mt-1">Selected Projects</h2>
         </div>
 
-        <!-- Category Filter Buttons -->
-        <div id="project-filters" class="flex flex-wrap gap-1.5" role="tablist" aria-label="Project Categories">
-          <button type="button" data-category="All" class="filter-btn active px-3.5 py-1.5 rounded-full text-xs font-medium bg-white text-black transition-all">All</button>
-          <button type="button" data-category="Websites" class="filter-btn px-3.5 py-1.5 rounded-full text-xs font-medium glass-card text-zinc-300 hover:text-white transition-all">Websites</button>
-          <button type="button" data-category="Discord Bots" class="filter-btn px-3.5 py-1.5 rounded-full text-xs font-medium glass-card text-zinc-300 hover:text-white transition-all">Discord Bots</button>
-          <button type="button" data-category="Dashboards" class="filter-btn px-3.5 py-1.5 rounded-full text-xs font-medium glass-card text-zinc-300 hover:text-white transition-all">Dashboards</button>
-          <button type="button" data-category="Other Digital Projects" class="filter-btn px-3.5 py-1.5 rounded-full text-xs font-medium glass-card text-zinc-300 hover:text-white transition-all">Other Digital Projects</button>
+        <!-- Category Filters -->
+        <div id="filter-bar" class="flex flex-wrap gap-1.5">
+          <button type="button" data-cat="All" class="cat-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-amber-500 text-stone-950">All</button>
+          <button type="button" data-cat="Websites" class="cat-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-stone-900 text-stone-300 hover:text-white border border-stone-800">Websites</button>
+          <button type="button" data-cat="Discord Bots" class="cat-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-stone-900 text-stone-300 hover:text-white border border-stone-800">Discord Bots</button>
+          <button type="button" data-cat="Dashboards" class="cat-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-stone-900 text-stone-300 hover:text-white border border-stone-800">Dashboards</button>
+          <button type="button" data-cat="Other Digital Projects" class="cat-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-stone-900 text-stone-300 hover:text-white border border-stone-800">Other</button>
         </div>
       </div>
 
-      <!-- Projects Grid -->
-      <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6">
-        <!-- Rendered dynamically from PORTFOLIO_CONFIG.projects -->
-      </div>
+      <div id="projects-list" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
     </section>
 
-    <!-- =====================================================================
-         CONTACT ME SECTION
-    ====================================================================== -->
-    <section id="contact" class="scroll-mt-28 reveal">
-      <div class="glass-card rounded-3xl p-7 sm:p-10">
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10">
-          
-          <!-- Left Contact Info & Direct Platforms -->
-          <div class="lg:col-span-5 space-y-6">
-            <div class="space-y-2">
-              <div class="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-indigo-300">
-                <i data-lucide="send" class="w-3.5 h-3.5"></i>
-                <span>Get In Touch</span>
+    <!-- ==================== SECTION: CONTACT ==================== -->
+    <section id="section-contact" data-section="contact" class="page-section reveal">
+      <div class="panel rounded-2xl p-6 sm:p-9 grid grid-cols-1 lg:grid-cols-12 gap-8">
+        <div class="lg:col-span-5 space-y-5">
+          <div>
+            <span class="font-mono text-xs uppercase tracking-wider text-amber-400">05 / Contact</span>
+            <h2 class="text-2xl sm:text-3xl font-bold text-white mt-1">Start a Conversation</h2>
+            <p class="text-sm text-stone-400 mt-2 leading-relaxed">
+              Need a website, a custom Discord bot, server setup, or want to collaborate? Send a note or DM directly.
+            </p>
+          </div>
+          <div id="contact-channels" class="space-y-2.5"></div>
+        </div>
+
+        <div class="lg:col-span-7">
+          <form id="contact-form" class="space-y-4">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label for="c-name" class="block text-xs font-medium text-stone-300 mb-1.5">Your Name</label>
+                <input id="c-name" name="name" type="text" required placeholder="Alex" class="w-full px-3.5 py-2.5 rounded-xl bg-black/45 border border-stone-800 text-sm text-white placeholder-stone-500 focus:outline-none focus:border-amber-400" />
               </div>
-              <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-white">Let's Work Together</h2>
-              <p class="text-sm text-zinc-400 leading-relaxed">
-                Have a project idea or want to collaborate? Feel free to reach out.
-              </p>
+              <div>
+                <label for="c-email" class="block text-xs font-medium text-stone-300 mb-1.5">Email Address</label>
+                <input id="c-email" name="email" type="email" required placeholder="alex@example.com" class="w-full px-3.5 py-2.5 rounded-xl bg-black/45 border border-stone-800 text-sm text-white placeholder-stone-500 focus:outline-none focus:border-amber-400" />
+              </div>
             </div>
 
-            <!-- Direct Contact Links -->
-            <div class="space-y-3" id="contact-options-list">
-              <!-- Populated dynamically from PORTFOLIO_CONFIG.socials -->
+            <div>
+              <label for="c-topic" class="block text-xs font-medium text-stone-300 mb-1.5">Topic</label>
+              <input id="c-topic" name="subject" type="text" required placeholder="Discord Bot / Website / Server Setup" class="w-full px-3.5 py-2.5 rounded-xl bg-black/45 border border-stone-800 text-sm text-white placeholder-stone-500 focus:outline-none focus:border-amber-400" />
             </div>
-          </div>
 
-          <!-- Right Real Working Contact Form -->
-          <div class="lg:col-span-7">
-            <form id="contact-form" class="space-y-4">
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <div>
-                  <label for="name" class="block text-xs font-medium text-zinc-400 mb-1.5">Name</label>
-                  <input type="text" id="name" name="name" required placeholder="Your Name" class="w-full px-4 py-3 rounded-2xl bg-black/40 border border-white/10 text-sm text-white placeholder-zinc-500 focus:outline-none focus:border-indigo-400 transition-colors" />
-                </div>
-                <div>
-                  <label for="email" class="block text-xs font-medium text-zinc-400 mb-1.5">Email</label>
-                  <input type="email" id="email" name="email" required placeholder="you@example.com" class="w-full px-4 py-3 rounded-2xl bg-black/40 border border-white/10 text-sm text-white placeholder-zinc-500 focus:outline-none focus:border-indigo-400 transition-colors" />
-                </div>
-              </div>
+            <div>
+              <label for="c-msg" class="block text-xs font-medium text-stone-300 mb-1.5">Message</label>
+              <textarea id="c-msg" name="message" rows="4" required placeholder="Share what you're building and your timeline..." class="w-full px-3.5 py-2.5 rounded-xl bg-black/45 border border-stone-800 text-sm text-white placeholder-stone-500 focus:outline-none focus:border-amber-400 resize-none"></textarea>
+            </div>
 
-              <div>
-                <label for="subject" class="block text-xs font-medium text-zinc-400 mb-1.5">Subject</label>
-                <input type="text" id="subject" name="subject" required placeholder="Website, Discord Bot, or Collaboration" class="w-full px-4 py-3 rounded-2xl bg-black/40 border border-white/10 text-sm text-white placeholder-zinc-500 focus:outline-none focus:border-indigo-400 transition-colors" />
-              </div>
+            <div id="form-status" class="hidden p-3 rounded-xl text-xs border"></div>
 
-              <div>
-                <label for="message" class="block text-xs font-medium text-zinc-400 mb-1.5">Message</label>
-                <textarea id="message" name="message" rows="4" required placeholder="Tell me about your project..." class="w-full px-4 py-3 rounded-2xl bg-black/40 border border-white/10 text-sm text-white placeholder-zinc-500 focus:outline-none focus:border-indigo-400 transition-colors resize-none"></textarea>
-              </div>
-
-              <!-- Real Form Status Feedback -->
-              <div id="form-feedback" class="hidden text-xs rounded-2xl p-3.5 border"></div>
-
-              <button type="submit" id="submit-btn" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full bg-white text-black font-semibold text-sm hover:bg-zinc-200 transition-all disabled:opacity-50">
-                <span>Send Message</span>
-                <i data-lucide="arrow-right" class="w-4 h-4"></i>
-              </button>
-            </form>
-          </div>
-
+            <button id="send-btn" type="submit" class="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-amber-500 hover:bg-amber-400 text-stone-950 font-semibold text-sm transition-colors">
+              <span>Send Message</span>
+              <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+            </button>
+          </form>
         </div>
       </div>
     </section>
@@ -689,311 +655,267 @@
   </main>
 
   <!-- =====================================================================
-       PROJECT DETAILS MODAL
+       PROJECT DETAIL MODAL
   ====================================================================== -->
-  <div id="project-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/75 backdrop-blur-md" role="dialog" aria-modal="true" aria-labelledby="modal-title">
-    <div class="glass-card max-w-lg w-full rounded-3xl p-6 sm:p-8 relative border border-white/15 space-y-5">
-      <button id="close-modal-btn" type="button" class="absolute top-5 right-5 p-2 rounded-full bg-white/5 hover:bg-white/10 text-zinc-400 hover:text-white transition-colors" aria-label="Close modal">
+  <div id="project-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="pm-title">
+    <div class="panel max-w-lg w-full rounded-2xl p-6 relative space-y-4">
+      <button id="pm-close" type="button" aria-label="Close modal" class="absolute top-4 right-4 p-2 rounded-lg bg-stone-900 hover:bg-stone-800 text-stone-300 hover:text-white">
         <i data-lucide="x" class="w-4 h-4"></i>
       </button>
-
       <div>
-        <span id="modal-category" class="text-[11px] font-mono uppercase tracking-wider text-indigo-300">Category</span>
-        <h3 id="modal-title" class="text-xl sm:text-2xl font-bold text-white mt-1">Project Title</h3>
+        <div class="flex items-center gap-2 text-xs font-mono text-amber-400">
+          <span id="pm-cat"></span>
+          <span>•</span>
+          <span id="pm-year"></span>
+        </div>
+        <h3 id="pm-title" class="text-xl font-bold text-white mt-1"></h3>
       </div>
-
-      <p id="modal-description" class="text-sm text-zinc-300 leading-relaxed"></p>
-
-      <div>
-        <span class="block text-xs font-mono text-zinc-400 mb-2">Technologies Used</span>
-        <div id="modal-tech" class="flex flex-wrap gap-1.5"></div>
-      </div>
-
-      <div id="modal-links" class="flex flex-wrap gap-3 pt-2"></div>
+      <p id="pm-desc" class="text-sm text-stone-300 leading-relaxed"></p>
+      <div id="pm-stack" class="flex flex-wrap gap-1.5 pt-1"></div>
+      <div id="pm-actions" class="flex flex-wrap gap-2.5 pt-2"></div>
     </div>
   </div>
 
   <!-- =====================================================================
        FOOTER
   ====================================================================== -->
-  <footer class="border-t border-white/10 py-10 px-4 sm:px-6">
-    <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-zinc-400">
-      <div class="text-center sm:text-left space-y-1">
-        <p class="font-semibold text-white text-sm">Dhrubo Pal <span class="text-zinc-500 mx-1">|</span> <span class="font-mono text-indigo-300">Itz_Dhrubo</span></p>
-        <p>Designed &amp; Built with passion.</p>
+  <footer class="border-t border-stone-800/80 py-8 px-4 sm:px-6 text-xs text-stone-400">
+    <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div>
+        <span class="font-display font-semibold text-stone-100">Dhrubo Pal</span>
+        <span class="mx-2 text-stone-600">/</span>
+        <span class="font-mono text-amber-300">Itz_Dhrubo</span>
       </div>
-
-      <div id="footer-socials" class="flex items-center gap-3">
-        <!-- Populated dynamically -->
-      </div>
-
-      <p class="text-zinc-500">
-        &copy; <span id="copyright-year"></span> Dhrubo Pal. All rights reserved.
-      </p>
+      <div id="footer-links" class="flex items-center gap-3"></div>
+      <div>&copy; <span id="year"></span> Dhrubo Pal</div>
     </div>
   </footer>
 
-  <!-- Back-to-Top Button -->
-  <button id="back-to-top" type="button" aria-label="Back to top" class="fixed bottom-6 right-6 z-40 p-3 rounded-full glass-nav text-white opacity-0 pointer-events-none translate-y-3 transition-all duration-300 hover:bg-white/15">
-    <i data-lucide="arrow-up" class="w-4 h-4"></i>
-  </button>
-
   <!-- =====================================================================
-       APPLICATION LOGIC & INTERACTIVITY
+       APP SCRIPT
   ====================================================================== -->
   <script>
     document.addEventListener("DOMContentLoaded", () => {
-      // 1. Remove Loader Smoothly
-      const loader = document.getElementById("loader");
-      setTimeout(() => {
-        loader.style.opacity = "0";
-        loader.style.visibility = "hidden";
-      }, 350);
+      document.getElementById("year").textContent = new Date().getFullYear();
 
-      // 2. Dynamic Copyright Year
-      document.getElementById("copyright-year").textContent = new Date().getFullYear();
+      initDiscordAndFavicon();
+      initStackMarquee();
+      initSkills();
+      initExperience();
+      initProjects();
+      initContact();
+      initSinglePageNavigation();
+      initScrollProgressAndTilt();
 
-      // 3. Render Profile & Discord Card
-      renderProfileAndDiscord();
-
-      // 4. Render Skills
-      renderSkills();
-
-      // 5. Render Experience
-      renderExperience();
-
-      // 6. Render Projects & Category Filters
-      renderProjects("All");
-      setupProjectFilters();
-
-      // 7. Render Contact Links & Real Form Submission
-      renderContactOptions();
-      setupContactForm();
-
-      // 8. Initialize Lucide Icons
       lucide.createIcons();
-
-      // 9. Setup Navigation, Scroll Reveal, Back-to-Top & Desktop Cursor Glow
-      setupNavigationAndScroll();
-      setupDesktopCursor();
-      setupSubtitleRotation();
     });
 
-    function renderProfileAndDiscord() {
-      const { profile, discord } = PORTFOLIO_CONFIG;
+    /* 1. Discord Live Avatar, Presence & Dynamic Favicon via Lanyard */
+    function initDiscordAndFavicon() {
+      const { userId, username, displayName, manualAvatarUrl, manualBannerUrl } = PORTFOLIO_CONFIG.discord;
 
-      // Hero Avatar (Uses uploaded image if provided, otherwise clean monogram placeholder)
-      const heroAvatarBox = document.getElementById("hero-avatar-container");
-      if (profile.avatarUrl) {
-        heroAvatarBox.innerHTML = `<img src="${profile.avatarUrl}" alt="${profile.name}" class="w-full h-full object-cover" loading="eager" />`;
-      } else {
-        heroAvatarBox.innerHTML = `<span class="text-xl sm:text-2xl font-bold text-white tracking-tight">DP</span>`;
+      document.getElementById("dc-name").textContent = displayName;
+      document.getElementById("dc-user").textContent = username;
+      document.getElementById("copy-handle-label").textContent = username;
+
+      if (manualBannerUrl) {
+        document.getElementById("dc-banner").style.backgroundImage = `url('${manualBannerUrl}')`;
       }
 
-      // Discord Card Population
-      document.getElementById("discord-display-name").textContent = discord.displayName;
-      document.getElementById("discord-username-text").textContent = discord.username;
-      document.getElementById("discord-about-text").textContent = discord.aboutMe;
+      const applyAvatar = (url) => {
+        if (!url) return;
+        const imgTag = `<img src="${url}" alt="${displayName}" class="w-full h-full object-cover" />`;
+        document.getElementById("hero-pfp").innerHTML = imgTag;
+        document.getElementById("dc-avatar").innerHTML = imgTag;
+        document.getElementById("nav-avatar").innerHTML = `<img src="${url}" alt="Dhrubo" class="w-full h-full object-cover" />`;
 
-      const discordAvatarBox = document.getElementById("discord-avatar-box");
-      if (discord.avatarUrl) {
-        discordAvatarBox.innerHTML = `<img src="${discord.avatarUrl}" alt="${discord.username}" class="w-full h-full object-cover" loading="lazy" />`;
-      } else {
-        discordAvatarBox.innerHTML = `<span class="text-lg font-bold text-indigo-300">DP</span>`;
+        const favicon = document.getElementById("dynamic-favicon");
+        if (favicon) {
+          favicon.type = url.endsWith(".gif") ? "image/gif" : "image/png";
+          favicon.href = url;
+        }
+      };
+
+      if (manualAvatarUrl) {
+        applyAvatar(manualAvatarUrl);
       }
 
-      if (discord.bannerUrl) {
-        document.getElementById("discord-banner").style.backgroundImage = `url('${discord.bannerUrl}')`;
-      }
+      if (userId) {
+        fetch(`https://api.lanyard.rest/v1/users/${userId}`)
+          .then(r => r.json())
+          .then(res => {
+            if (!res.success || !res.data) return;
+            const d = res.data;
+            const u = d.discord_user;
 
-      // Valid Discord Profile / DM Link
-      const resolvedDiscordLink = discord.userId 
-        ? `https://discord.com/users/${discord.userId}` 
-        : discord.profileUrl;
+            if (u.avatar) {
+              const ext = u.avatar.startsWith("a_") ? "gif" : "png";
+              applyAvatar(`https://cdn.discordapp.com/avatars/${u.id}/${u.avatar}.${ext}?size=256`);
+            }
+            if (u.banner) {
+              const bExt = u.banner.startsWith("a_") ? "gif" : "png";
+              document.getElementById("dc-banner").style.backgroundImage = `url('https://cdn.discordapp.com/banners/${u.id}/${u.banner}.${bExt}?size=480')`;
+            }
 
-      document.getElementById("open-discord-btn").href = resolvedDiscordLink;
-      document.getElementById("message-discord-btn").href = resolvedDiscordLink;
+            if (u.global_name) {
+              document.getElementById("dc-name").textContent = u.global_name;
+            }
+            if (u.username) {
+              document.getElementById("dc-user").textContent = u.username;
+            }
 
-      // Optional Real Lanyard Live Discord Status Integration (Only runs if numeric userId is provided)
-      if (discord.userId) {
-        fetch(`https://api.lanyard.rest/v1/users/${discord.userId}`)
-          .then(res => res.json())
-          .then(data => {
-            if (data.success && data.data) {
-              const user = data.data.discord_user;
-              const status = data.data.discord_status;
-              if (user.avatar) {
-                const ext = user.avatar.startsWith("a_") ? "gif" : "png";
-                discordAvatarBox.innerHTML = `<img src="https://cdn.discordapp.com/avatars/${user.id}/${user.avatar}.${ext}?size=256" alt="${user.username}" class="w-full h-full object-cover" />`;
-              }
-              const dot = document.getElementById("discord-status-dot");
-              const badge = document.getElementById("discord-live-badge");
-              const statusColors = {
-                online: "bg-emerald-400",
-                idle: "bg-amber-400",
-                dnd: "bg-rose-500",
-                offline: "bg-zinc-500"
-              };
-              dot.classList.remove("hidden", "bg-zinc-500");
-              dot.classList.add(statusColors[status] || "bg-zinc-500");
-              badge.textContent = status.toUpperCase();
-              badge.classList.remove("hidden");
+            const statusMap = {
+              online: { label: "Online", dot: "bg-emerald-400" },
+              idle: { label: "Idle", dot: "bg-amber-400" },
+              dnd: { label: "Do Not Disturb", dot: "bg-rose-500" },
+              offline: { label: "Offline", dot: "bg-stone-500" }
+            };
+            const st = statusMap[d.discord_status] || statusMap.offline;
+            document.getElementById("dc-presence-text").textContent = st.label;
+            const dotEl = document.getElementById("dc-dot");
+            dotEl.className = `w-2 h-2 rounded-full ${st.dot}`;
+
+            const customStatus = (d.activities || []).find(a => a.type === 4);
+            const gameOrApp = (d.activities || []).find(a => a.type === 0 || a.type === 2);
+            const actBox = document.getElementById("dc-activity-box");
+
+            if (gameOrApp) {
+              actBox.textContent = `${gameOrApp.type === 2 ? "Listening to" : "Active in"} ${gameOrApp.name}${gameOrApp.details ? ` — ${gameOrApp.details}` : ""}`;
+              actBox.classList.remove("hidden");
+            } else if (customStatus && customStatus.state) {
+              actBox.textContent = `${customStatus.emoji ? customStatus.emoji.name + " " : ""}${customStatus.state}`;
+              actBox.classList.remove("hidden");
             }
           })
-          .catch(() => { /* Silently keep static configured profile if offline */ });
+          .catch(() => {});
       }
 
-      // Copy Discord Username Button
-      const copyBtn = document.getElementById("copy-discord-btn");
-      const copyText = document.getElementById("copy-discord-text");
-      copyBtn.addEventListener("click", async () => {
+      document.getElementById("copy-handle-btn").addEventListener("click", async () => {
+        const currentHandle = document.getElementById("dc-user").textContent;
+        const label = document.getElementById("copy-handle-label");
         try {
-          await navigator.clipboard.writeText(discord.username);
-          copyText.textContent = "Copied!";
-          setTimeout(() => { copyText.textContent = "Copy Username"; }, 2000);
+          await navigator.clipboard.writeText(currentHandle);
+          label.textContent = "Copied!";
+          setTimeout(() => { label.textContent = currentHandle; }, 1800);
         } catch {
-          copyText.textContent = discord.username;
+          label.textContent = currentHandle;
         }
       });
     }
 
-    function renderSkills() {
-      const techGrid = document.getElementById("tech-skills-grid");
-      const serviceGrid = document.getElementById("service-skills-grid");
+    /* 2. Kinetic Stack Strip */
+    function initStackMarquee() {
+      const items = PORTFOLIO_CONFIG.stackStrip;
+      const doubled = [...items, ...items];
+      document.getElementById("stack-marquee").innerHTML = doubled.map(item => `
+        <span class="inline-flex items-center gap-2.5 px-4">
+          <span class="w-1.5 h-1.5 rounded-full bg-amber-400/80"></span>
+          <span>${item}</span>
+        </span>
+      `).join("");
+    }
 
-      techGrid.innerHTML = PORTFOLIO_CONFIG.skills.technologies.map(skill => `
-        <div class="glass-card rounded-2xl p-5 flex flex-col justify-between gap-3">
-          <div class="w-10 h-10 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center text-indigo-300">
-            <i data-lucide="${skill.icon}" class="w-5 h-5"></i>
+    /* 3. Skills & Services */
+    function initSkills() {
+      document.getElementById("tech-list").innerHTML = PORTFOLIO_CONFIG.skills.technologies.map(t => `
+        <div class="tilt-card panel rounded-xl p-4 space-y-2">
+          <div class="flex items-center gap-2.5 text-amber-300">
+            <i data-lucide="${t.icon}" class="w-4 h-4"></i>
+            <h3 class="font-display font-semibold text-white text-sm">${t.name}</h3>
           </div>
-          <div>
-            <h4 class="font-semibold text-white text-base">${skill.name}</h4>
-            <p class="text-xs text-zinc-400 mt-1 leading-relaxed">${skill.desc}</p>
-          </div>
+          <p class="text-xs text-stone-400 leading-relaxed">${t.note}</p>
         </div>
       `).join("");
 
-      serviceGrid.innerHTML = PORTFOLIO_CONFIG.skills.services.map(service => `
-        <div class="glass-card rounded-2xl p-5 flex items-start gap-4">
-          <div class="w-10 h-10 rounded-xl bg-indigo-500/10 border border-indigo-400/20 flex items-center justify-center text-indigo-300 shrink-0 mt-0.5">
-            <i data-lucide="${service.icon}" class="w-5 h-5"></i>
+      document.getElementById("service-list").innerHTML = PORTFOLIO_CONFIG.skills.services.map(s => `
+        <div class="tilt-card panel rounded-xl p-4 flex items-start gap-3">
+          <div class="w-9 h-9 rounded-lg bg-amber-500/10 border border-amber-500/20 flex items-center justify-center text-amber-300 shrink-0 mt-0.5">
+            <i data-lucide="${s.icon}" class="w-4 h-4"></i>
           </div>
           <div>
-            <h4 class="font-semibold text-white text-sm sm:text-base">${service.name}</h4>
-            <p class="text-xs text-zinc-400 mt-1 leading-relaxed">${service.desc}</p>
+            <h3 class="font-display font-semibold text-white text-sm">${s.name}</h3>
+            <p class="text-xs text-stone-400 mt-0.5 leading-relaxed">${s.note}</p>
           </div>
         </div>
       `).join("");
     }
 
-    function renderExperience() {
-      const grid = document.getElementById("experience-grid");
-
-      const statusStyles = {
-        active: "bg-emerald-500/10 text-emerald-300 border-emerald-500/25",
-        former: "bg-zinc-500/10 text-zinc-300 border-zinc-500/25",
-        confirm: "bg-amber-500/10 text-amber-300 border-amber-500/25"
+    /* 4. Experience */
+    function initExperience() {
+      const badgeMap = {
+        emerald: "bg-emerald-500/10 text-emerald-300 border-emerald-500/25",
+        zinc: "bg-stone-800 text-stone-300 border-stone-700",
+        amber: "bg-amber-500/10 text-amber-300 border-amber-500/25"
       };
 
-      grid.innerHTML = PORTFOLIO_CONFIG.experience.map(org => {
+      document.getElementById("experience-list").innerHTML = PORTFOLIO_CONFIG.experience.map(org => {
         const initials = org.name.split(" ").map(w => w[0]).join("").slice(0, 2);
-        const logoHtml = org.logoUrl
-          ? `<img src="${org.logoUrl}" alt="${org.name} Logo" class="w-full h-full object-cover" loading="lazy" />`
-          : `<span class="font-bold text-sm text-white tracking-wider">${initials}</span>`;
+        const logo = org.logoUrl
+          ? `<img src="${org.logoUrl}" alt="${org.name}" class="w-full h-full object-cover" />`
+          : `<span class="font-display font-bold text-xs text-amber-300">${initials}</span>`;
 
-        const actionHtml = org.serverUrl
-          ? `<a href="${org.serverUrl}" target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-medium text-white transition-all">
-               <span>${org.buttonLabel}</span>
-               <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+        const cta = org.serverUrl
+          ? `<a href="${org.serverUrl}" target="_blank" rel="noopener noreferrer" class="mt-4 inline-flex items-center gap-1.5 text-xs font-medium text-amber-300 hover:text-amber-200">
+               <span>Visit Server</span>
+               <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
              </a>`
-          : `<span class="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-white/[0.02] border border-white/5 text-xs font-medium text-zinc-500 cursor-default">
-               <span>Server Link Not Public</span>
-             </span>`;
+          : `<div class="mt-4 text-[11px] font-mono text-stone-500">Invite link private</div>`;
 
         return `
-          <article class="glass-card rounded-3xl p-6 flex flex-col justify-between gap-6">
-            <div class="space-y-4">
-              <div class="flex items-center justify-between gap-3">
-                <div class="w-12 h-12 rounded-2xl bg-white/5 border border-white/10 overflow-hidden flex items-center justify-center shrink-0">
-                  ${logoHtml}
+          <article class="tilt-card panel rounded-2xl p-5 flex flex-col justify-between">
+            <div class="space-y-3">
+              <div class="flex items-center justify-between gap-2">
+                <div class="w-10 h-10 rounded-xl bg-stone-900 border border-amber-500/20 overflow-hidden flex items-center justify-center">
+                  ${logo}
                 </div>
-                <span class="px-2.5 py-1 rounded-full border text-[11px] font-medium ${statusStyles[org.statusType] || statusStyles.former}">
-                  ${org.status}
-                </span>
+                <span class="px-2.5 py-0.5 rounded-full border font-mono text-[11px] ${badgeMap[org.tone] || badgeMap.zinc}">${org.status}</span>
               </div>
-
               <div>
-                <h3 class="text-lg font-bold text-white tracking-tight">${org.name}</h3>
-                <p class="text-xs font-mono text-indigo-300 mt-0.5">${org.role}</p>
+                <h3 class="font-display font-bold text-white text-base">${org.name}</h3>
+                <p class="font-mono text-xs text-amber-300/90">${org.role}</p>
               </div>
-
-              <p class="text-xs sm:text-sm text-zinc-300 leading-relaxed">
-                ${org.description}
-              </p>
+              <p class="text-xs sm:text-sm text-stone-300 leading-relaxed">${org.summary}</p>
             </div>
-
-            <div>
-              ${actionHtml}
-            </div>
+            ${cta}
           </article>
         `;
       }).join("");
     }
 
+    /* 5. Work / Projects + Filters + Modal */
     function renderProjects(category) {
-      const grid = document.getElementById("projects-grid");
-      const filtered = category === "All"
+      const items = category === "All"
         ? PORTFOLIO_CONFIG.projects
         : PORTFOLIO_CONFIG.projects.filter(p => p.category === category);
 
-      grid.innerHTML = filtered.map((project, idx) => {
-        const thumbHtml = project.thumbnailUrl
-          ? `<img src="${project.thumbnailUrl}" alt="${project.title}" class="w-full h-full object-cover" loading="lazy" />`
-          : `<div class="w-full h-full bg-gradient-to-br from-indigo-500/10 via-zinc-900 to-black flex items-center justify-center">
-               <span class="font-mono text-xs text-zinc-500 uppercase tracking-widest">${project.category}</span>
+      document.getElementById("projects-list").innerHTML = items.map(proj => {
+        const realIdx = PORTFOLIO_CONFIG.projects.indexOf(proj);
+        const preview = proj.thumbnailUrl
+          ? `<img src="${proj.thumbnailUrl}" alt="${proj.title}" class="w-full h-36 object-cover rounded-xl border border-stone-800" />`
+          : `<div class="h-28 rounded-xl bg-gradient-to-r from-amber-500/10 via-orange-600/5 to-stone-900 border border-stone-800/80 px-4 flex items-center justify-between">
+               <span class="font-mono text-xs text-amber-300/80">${proj.category}</span>
+               <span class="font-mono text-xs text-stone-500">${proj.year}</span>
              </div>`;
 
-        const techBadges = project.technologies.map(t =>
-          `<span class="px-2.5 py-0.5 rounded-full bg-white/5 border border-white/10 font-mono text-[11px] text-zinc-300">${t}</span>`
-        ).join("");
-
-        const liveBtn = project.liveUrl
-          ? `<a href="${project.liveUrl}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white text-black text-xs font-semibold hover:bg-zinc-200 transition-colors">
-               <span>Live Demo</span>
-               <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
-             </a>`
-          : "";
-
-        const githubBtn = project.githubUrl
-          ? `<a href="${project.githubUrl}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-medium text-white transition-colors">
-               <i data-lucide="github" class="w-3.5 h-3.5"></i>
-               <span>GitHub</span>
-             </a>`
-          : "";
-
         return `
-          <article class="glass-card rounded-3xl overflow-hidden flex flex-col justify-between transition-all duration-300">
-            <div>
-              <div class="h-44 w-full border-b border-white/10 overflow-hidden">
-                ${thumbHtml}
-              </div>
-              <div class="p-6 space-y-3">
-                <div class="flex items-center justify-between gap-2">
-                  <span class="text-[11px] font-mono uppercase tracking-wider text-indigo-300">${project.category}</span>
-                </div>
-                <h3 class="text-lg font-bold text-white">${project.title}</h3>
-                <p class="text-xs sm:text-sm text-zinc-400 leading-relaxed">${project.description}</p>
-                <div class="flex flex-wrap gap-1.5 pt-1">
-                  ${techBadges}
-                </div>
+          <article class="tilt-card panel rounded-2xl p-5 flex flex-col justify-between gap-4">
+            <div class="space-y-3">
+              ${preview}
+              <h3 class="font-display font-bold text-white text-lg">${proj.title}</h3>
+              <p class="text-xs sm:text-sm text-stone-300 leading-relaxed">${proj.shortDesc}</p>
+              <div class="flex flex-wrap gap-1.5">
+                ${proj.stack.map(st => `<span class="px-2.5 py-0.5 rounded-md bg-stone-900 border border-stone-800 font-mono text-[11px] text-amber-200/90">${st}</span>`).join("")}
               </div>
             </div>
 
-            <div class="px-6 pb-6 pt-2 flex flex-wrap items-center gap-2">
-              ${liveBtn}
-              ${githubBtn}
-              <button type="button" onclick="openProjectModal(${PORTFOLIO_CONFIG.projects.indexOf(project)})" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-medium text-zinc-200 transition-colors ml-auto">
-                <span>View Details</span>
+            <div class="flex items-center justify-between pt-2 border-t border-stone-800/70">
+              <div class="flex items-center gap-3 text-xs">
+                ${proj.liveUrl ? `<a href="${proj.liveUrl}" target="_blank" rel="noopener noreferrer" class="text-amber-300 hover:underline font-medium">Live</a>` : ""}
+                ${proj.repoUrl ? `<a href="${proj.repoUrl}" target="_blank" rel="noopener noreferrer" class="text-stone-300 hover:underline">Code</a>` : ""}
+                ${!proj.liveUrl && !proj.repoUrl ? `<span class="font-mono text-[11px] text-stone-500">Build Note</span>` : ""}
+              </div>
+              <button type="button" onclick="openProjectModal(${realIdx})" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-amber-500/15 hover:bg-amber-500/25 text-amber-300 text-xs font-medium transition-colors">
+                <span>Details</span>
                 <i data-lucide="chevron-right" class="w-3.5 h-3.5"></i>
               </button>
             </div>
@@ -1004,45 +926,45 @@
       lucide.createIcons();
     }
 
-    function setupProjectFilters() {
-      const buttons = document.querySelectorAll(".filter-btn");
-      buttons.forEach(btn => {
+    function initProjects() {
+      renderProjects("All");
+
+      document.querySelectorAll(".cat-btn").forEach(btn => {
         btn.addEventListener("click", () => {
-          buttons.forEach(b => {
-            b.classList.remove("bg-white", "text-black", "active");
-            b.classList.add("glass-card", "text-zinc-300");
+          document.querySelectorAll(".cat-btn").forEach(b => {
+            b.className = "cat-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-stone-900 text-stone-300 hover:text-white border border-stone-800";
           });
-          btn.classList.remove("glass-card", "text-zinc-300");
-          btn.classList.add("bg-white", "text-black", "active");
-          renderProjects(btn.dataset.category);
+          btn.className = "cat-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-amber-500 text-stone-950";
+          renderProjects(btn.dataset.cat);
         });
+      });
+
+      const modal = document.getElementById("project-modal");
+      document.getElementById("pm-close").addEventListener("click", () => {
+        modal.classList.add("hidden");
+        modal.classList.remove("flex");
+      });
+      modal.addEventListener("click", (e) => {
+        if (e.target === modal) {
+          modal.classList.add("hidden");
+          modal.classList.remove("flex");
+        }
       });
     }
 
-    // Global Modal Handler
-    window.openProjectModal = function(index) {
-      const project = PORTFOLIO_CONFIG.projects[index];
-      if (!project) return;
+    window.openProjectModal = function(idx) {
+      const p = PORTFOLIO_CONFIG.projects[idx];
+      if (!p) return;
+      document.getElementById("pm-cat").textContent = p.category;
+      document.getElementById("pm-year").textContent = p.year;
+      document.getElementById("pm-title").textContent = p.title;
+      document.getElementById("pm-desc").textContent = p.fullDesc;
+      document.getElementById("pm-stack").innerHTML = p.stack.map(s => `<span class="px-2.5 py-1 rounded-md bg-stone-900 border border-stone-800 font-mono text-xs text-amber-200">${s}</span>`).join("");
 
-      document.getElementById("modal-category").textContent = project.category;
-      document.getElementById("modal-title").textContent = project.title;
-      document.getElementById("modal-description").textContent = project.details || project.description;
-
-      document.getElementById("modal-tech").innerHTML = project.technologies.map(t =>
-        `<span class="px-3 py-1 rounded-full bg-white/5 border border-white/10 font-mono text-xs text-zinc-200">${t}</span>`
-      ).join("");
-
-      let linksHtml = "";
-      if (project.liveUrl) {
-        linksHtml += `<a href="${project.liveUrl}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-white text-black text-xs font-semibold">Live Demo <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i></a>`;
-      }
-      if (project.githubUrl) {
-        linksHtml += `<a href="${project.githubUrl}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-white/10 text-white text-xs font-medium">GitHub Repository <i data-lucide="github" class="w-3.5 h-3.5"></i></a>`;
-      }
-      if (!linksHtml) {
-        linksHtml = `<span class="text-xs text-zinc-500">Public repository and live demo links can be configured in PORTFOLIO_CONFIG.</span>`;
-      }
-      document.getElementById("modal-links").innerHTML = linksHtml;
+      const actions = [];
+      if (p.liveUrl) actions.push(`<a href="${p.liveUrl}" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-xl bg-amber-500 text-stone-950 text-xs font-semibold">Open Live</a>`);
+      if (p.repoUrl) actions.push(`<a href="${p.repoUrl}" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-xl bg-stone-800 text-white text-xs font-medium">View Code</a>`);
+      document.getElementById("pm-actions").innerHTML = actions.join("") || `<span class="text-xs text-stone-500">Add live or repository links in PORTFOLIO_CONFIG.projects whenever ready.</span>`;
 
       const modal = document.getElementById("project-modal");
       modal.classList.remove("hidden");
@@ -1050,213 +972,154 @@
       lucide.createIcons();
     };
 
-    document.getElementById("close-modal-btn").addEventListener("click", () => {
-      const modal = document.getElementById("project-modal");
-      modal.classList.add("hidden");
-      modal.classList.remove("flex");
-    });
+    /* 6. Contact Channels & Form */
+    function initContact() {
+      const { discord, contact } = PORTFOLIO_CONFIG;
+      const dcUrl = `https://discord.com/users/${discord.userId}`;
 
-    document.getElementById("project-modal").addEventListener("click", (e) => {
-      if (e.target.id === "project-modal") {
-        e.target.classList.add("hidden");
-        e.target.classList.remove("flex");
-      }
-    });
-
-    function renderContactOptions() {
-      const { socials, discord } = PORTFOLIO_CONFIG;
-      const list = document.getElementById("contact-options-list");
-      const footerSocials = document.getElementById("footer-socials");
-
-      const discordLink = discord.userId ? `https://discord.com/users/${discord.userId}` : socials.discordUrl;
-
-      const items = [
-        {
-          label: "Discord DM",
-          value: discord.username,
-          href: discordLink,
-          icon: "message-square",
-          available: true
-        },
-        {
-          label: "Email",
-          value: socials.email,
-          href: `mailto:${socials.email}`,
-          icon: "mail",
-          available: Boolean(socials.email)
-        },
-        {
-          label: "Facebook",
-          value: socials.facebookUrl ? "Facebook Profile" : "Add link in config",
-          href: socials.facebookUrl || "#contact",
-          icon: "share-2",
-          available: Boolean(socials.facebookUrl)
-        },
-        {
-          label: "GitHub",
-          value: socials.githubUrl ? "GitHub Profile" : "Add link in config",
-          href: socials.githubUrl || "#contact",
-          icon: "github",
-          available: Boolean(socials.githubUrl)
-        }
+      const channels = [
+        { label: "Discord Direct", val: `${discord.username} (${discord.userId})`, href: dcUrl, ext: true, icon: "message-square" },
+        { label: "Email", val: contact.email, href: `mailto:${contact.email}`, ext: false, icon: "mail" },
+        { label: "Facebook", val: contact.facebookUrl || "Configure URL", href: contact.facebookUrl || "#section-contact", ext: Boolean(contact.facebookUrl), icon: "globe" },
+        { label: "GitHub", val: contact.githubUrl || "Configure URL", href: contact.githubUrl || "#section-contact", ext: Boolean(contact.githubUrl), icon: "github" }
       ];
 
-      list.innerHTML = items.map(item => `
-        <a href="${item.href}" ${item.available && !item.href.startsWith("mailto:") ? 'target="_blank" rel="noopener noreferrer"' : ''} class="flex items-center justify-between p-3.5 rounded-2xl bg-black/35 hover:bg-white/[0.06] border border-white/10 transition-all group">
+      document.getElementById("contact-channels").innerHTML = channels.map(ch => `
+        <a href="${ch.href}" ${ch.ext ? 'target="_blank" rel="noopener noreferrer"' : ''} class="flex items-center justify-between p-3 rounded-xl bg-black/35 hover:bg-stone-900/90 border border-stone-800/80 transition-colors">
           <div class="flex items-center gap-3">
-            <div class="w-9 h-9 rounded-xl bg-white/5 flex items-center justify-center text-indigo-300">
-              <i data-lucide="${item.icon}" class="w-4 h-4"></i>
-            </div>
+            <i data-lucide="${ch.icon}" class="w-4 h-4 text-amber-400"></i>
             <div>
-              <p class="text-xs font-semibold text-white">${item.label}</p>
-              <p class="text-xs font-mono text-zinc-400">${item.value}</p>
+              <div class="text-xs font-semibold text-white">${ch.label}</div>
+              <div class="font-mono text-[11px] text-stone-400">${ch.val}</div>
             </div>
           </div>
-          <i data-lucide="arrow-up-right" class="w-4 h-4 text-zinc-500 group-hover:text-white transition-colors"></i>
+          <i data-lucide="arrow-up-right" class="w-4 h-4 text-stone-500"></i>
         </a>
       `).join("");
 
-      footerSocials.innerHTML = items.filter(i => i.available).map(item => `
-        <a href="${item.href}" target="_blank" rel="noopener noreferrer" aria-label="${item.label}" class="p-2 rounded-full bg-white/5 hover:bg-white/10 text-zinc-300 hover:text-white transition-colors">
-          <i data-lucide="${item.icon}" class="w-4 h-4"></i>
-        </a>
-      `).join("");
-    }
+      document.getElementById("footer-links").innerHTML = channels
+        .filter(c => c.href.startsWith("http") || c.href.startsWith("mailto:"))
+        .map(c => `<a href="${c.href}" ${c.ext ? 'target="_blank" rel="noopener noreferrer"' : ''} class="hover:text-amber-300 transition-colors">${c.label}</a>`)
+        .join("");
 
-    function setupContactForm() {
       const form = document.getElementById("contact-form");
-      const feedback = document.getElementById("form-feedback");
-      const submitBtn = document.getElementById("submit-btn");
+      const status = document.getElementById("form-status");
+      const btn = document.getElementById("send-btn");
 
       form.addEventListener("submit", async (e) => {
         e.preventDefault();
-        const accessKey = PORTFOLIO_CONFIG.contactForm.web3formsAccessKey;
-
-        // Do not fake submission success if backend access key is not configured yet
-        if (!accessKey) {
-          feedback.className = "text-xs rounded-2xl p-3.5 border border-amber-500/30 bg-amber-500/10 text-amber-200 block";
-          feedback.innerHTML = `Email delivery service is ready for configuration. Add your free <strong>Web3Forms Access Key</strong> inside <code>PORTFOLIO_CONFIG.contactForm.web3formsAccessKey</code>, or reach out directly via <a href="${PORTFOLIO_CONFIG.socials.discordUrl}" target="_blank" rel="noopener noreferrer" class="underline font-semibold">Discord DM (${PORTFOLIO_CONFIG.discord.username})</a>.`;
+        const key = contact.web3formsAccessKey;
+        if (!key) {
+          status.className = "p-3 rounded-xl text-xs border border-amber-500/30 bg-amber-500/10 text-amber-200 block";
+          status.innerHTML = `Add a free Web3Forms key in <code>PORTFOLIO_CONFIG.contact.web3formsAccessKey</code> to enable direct form email delivery, or <a href="${dcUrl}" target="_blank" rel="noopener noreferrer" class="underline font-semibold">DM on Discord</a>.`;
           return;
         }
 
-        submitBtn.disabled = true;
-        submitBtn.innerHTML = `<span>Sending...</span>`;
+        btn.disabled = true;
+        btn.innerHTML = `<span>Sending...</span>`;
 
-        const formData = new FormData(form);
-        formData.append("access_key", accessKey);
+        const fd = new FormData(form);
+        fd.append("access_key", key);
 
         try {
-          const response = await fetch("https://api.web3forms.com/submit", {
-            method: "POST",
-            body: formData
-          });
-          const result = await response.json();
-
-          if (result.success) {
-            feedback.className = "text-xs rounded-2xl p-3.5 border border-emerald-500/30 bg-emerald-500/10 text-emerald-200 block";
-            feedback.textContent = "Your message has been sent successfully. Dhrubo will get back to you soon.";
+          const res = await fetch("https://api.web3forms.com/submit", { method: "POST", body: fd });
+          const data = await res.json();
+          if (data.success) {
+            status.className = "p-3 rounded-xl text-xs border border-emerald-500/30 bg-emerald-500/10 text-emerald-200 block";
+            status.textContent = "Message sent. Dhrubo will see it shortly.";
             form.reset();
           } else {
-            throw new Error(result.message || "Submission failed");
+            throw new Error(data.message);
           }
-        } catch (err) {
-          feedback.className = "text-xs rounded-2xl p-3.5 border border-rose-500/30 bg-rose-500/10 text-rose-200 block";
-          feedback.textContent = "Unable to send message right now. Please check your configuration or contact via Discord DM.";
+        } catch {
+          status.className = "p-3 rounded-xl text-xs border border-rose-500/30 bg-rose-500/10 text-rose-200 block";
+          status.textContent = "Couldn't send right now. Try reaching out on Discord.";
         } finally {
-          submitBtn.disabled = false;
-          submitBtn.innerHTML = `<span>Send Message</span><i data-lucide="arrow-right" class="w-4 h-4"></i>`;
+          btn.disabled = false;
+          btn.innerHTML = `<span>Send Message</span><i data-lucide="arrow-up-right" class="w-4 h-4"></i>`;
           lucide.createIcons();
         }
       });
     }
 
-    function setupNavigationAndScroll() {
-      const mobileBtn = document.getElementById("mobile-menu-btn");
-      const mobileMenu = document.getElementById("mobile-menu");
-      const mobileLinks = document.querySelectorAll(".mobile-nav-link");
-      const navLinks = document.querySelectorAll(".nav-link");
-      const sections = document.querySelectorAll("section[id]");
-      const backToTop = document.getElementById("back-to-top");
+    /* 7. Single-Page Section Focus + Smooth Scroll */
+    function initSinglePageNavigation() {
+      const allSections = document.querySelectorAll(".page-section");
+      const labelEl = document.getElementById("active-view-label");
+      const drawer = document.getElementById("mobile-drawer");
+      const toggle = document.getElementById("mobile-toggle");
 
-      mobileBtn.addEventListener("click", () => {
-        const isHidden = mobileMenu.classList.contains("hidden");
-        mobileMenu.classList.toggle("hidden");
-        mobileBtn.setAttribute("aria-expanded", String(isHidden));
-      });
-
-      mobileLinks.forEach(link => {
-        link.addEventListener("click", () => {
-          mobileMenu.classList.add("hidden");
-          mobileBtn.setAttribute("aria-expanded", "false");
-        });
-      });
-
-      // Scroll Reveal Observer
-      const observer = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add("active");
-          }
-        });
-      }, { threshold: 0.12 });
-
-      document.querySelectorAll(".reveal").forEach(el => observer.observe(el));
-
-      // Active Section & Back-to-Top Handler
-      window.addEventListener("scroll", () => {
-        const scrollY = window.scrollY;
-
-        if (scrollY > 450) {
-          backToTop.classList.remove("opacity-0", "pointer-events-none", "translate-y-3");
+      const showView = (target) => {
+        // "home" shows the full page flow; any specific section focuses that section at top on the same page
+        if (target === "home") {
+          allSections.forEach(s => {
+            s.classList.remove("hidden");
+            s.classList.add("shown", "view-enter");
+          });
+          labelEl.textContent = "Overview";
+          window.scrollTo({ top: 0, behavior: "smooth" });
         } else {
-          backToTop.classList.add("opacity-0", "pointer-events-none", "translate-y-3");
+          allSections.forEach(s => {
+            const match = s.dataset.section === target;
+            s.classList.toggle("hidden", !match);
+            if (match) {
+              s.classList.add("shown", "view-enter");
+            }
+          });
+          labelEl.textContent = target;
+          window.scrollTo({ top: 0, behavior: "smooth" });
         }
 
-        let currentId = "home";
-        sections.forEach(sec => {
-          const top = sec.offsetTop - 160;
-          if (scrollY >= top) {
-            currentId = sec.getAttribute("id");
+        document.querySelectorAll(".nav-btn").forEach(b => {
+          b.classList.toggle("is-active", b.dataset.nav === target);
+        });
+
+        drawer.classList.add("hidden");
+        toggle.setAttribute("aria-expanded", "false");
+      };
+
+      document.querySelectorAll("[data-nav]").forEach(el => {
+        el.addEventListener("click", () => showView(el.dataset.nav));
+      });
+
+      toggle.addEventListener("click", () => {
+        const open = drawer.classList.contains("hidden");
+        drawer.classList.toggle("hidden");
+        toggle.setAttribute("aria-expanded", String(open));
+      });
+
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("shown");
           }
         });
+      }, { threshold: 0.08 });
 
-        navLinks.forEach(link => {
-          link.classList.toggle("active", link.getAttribute("href") === `#${currentId}`);
+      allSections.forEach(s => io.observe(s));
+    }
+
+    /* 8. Scroll Progress & Subtle Pointer Tilt */
+    function initScrollProgressAndTilt() {
+      window.addEventListener("scroll", () => {
+        const docH = document.documentElement.scrollHeight - window.innerHeight;
+        const pct = docH > 0 ? Math.min(100, Math.max(0, (window.scrollY / docH) * 100)) : 0;
+        document.documentElement.style.setProperty("--scroll-progress", `${pct}%`);
+      }, { passive: true });
+
+      if (window.matchMedia("(pointer: fine) and (prefers-reduced-motion: no-preference)").matches) {
+        document.querySelectorAll(".tilt-card").forEach(card => {
+          card.addEventListener("mousemove", (e) => {
+            const rect = card.getBoundingClientRect();
+            const px = (e.clientX - rect.left) / rect.width - 0.5;
+            const py = (e.clientY - rect.top) / rect.height - 0.5;
+            card.style.transform = `perspective(900px) rotateX(${(-py * 5).toFixed(2)}deg) rotateY(${(px * 6).toFixed(2)}deg) translateY(-2px)`;
+          });
+          card.addEventListener("mouseleave", () => {
+            card.style.transform = "";
+          });
         });
-      }, { passive: true });
-
-      backToTop.addEventListener("click", () => {
-        window.scrollTo({ top: 0, behavior: "smooth" });
-      });
-    }
-
-    function setupDesktopCursor() {
-      const cursor = document.getElementById("cursor-glow");
-      if (!cursor || window.matchMedia("(pointer: coarse)").matches) return;
-
-      window.addEventListener("mousemove", (e) => {
-        cursor.style.left = `${e.clientX}px`;
-        cursor.style.top = `${e.clientY}px`;
-      }, { passive: true });
-    }
-
-    function setupSubtitleRotation() {
-      const el = document.getElementById("animated-subtitle");
-      const phrases = [
-        "Developer • Creator • Digital Builder",
-        "Building Modern Websites & Discord Bots",
-        "Crafting Clean Digital Experiences"
-      ];
-      let i = 0;
-      setInterval(() => {
-        i = (i + 1) % phrases.length;
-        el.style.opacity = "0";
-        setTimeout(() => {
-          el.textContent = phrases[i];
-          el.style.opacity = "1";
-        }, 250);
-      }, 3800);
-      el.style.transition = "opacity 0.25s ease";
+      }
     }
   </script>
 </body>
