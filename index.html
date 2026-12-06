@@ -1,0 +1,680 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Dhrubo Pal (Itz_Dhrubo) - Web Developer, Discord Bot Developer & Digital Creator from Bangladesh. Portfolio Brand: DC DEV." />
+  <meta name="keywords" content="Dhrubo Pal, Itz_Dhrubo, DC DEV, Web Developer Bangladesh, Discord Bot Developer, Node.js, Discord.js v14" />
+  <meta name="author" content="Dhrubo Pal" />
+  <title>Dhrubo Pal | DC DEV — Web & Discord Bot Developer</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- Custom Styles -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Preloader -->
+  <div id="preloader" aria-hidden="true">
+    <div class="loader-content">
+      <div class="loader-logo">DC<span>DEV</span></div>
+      <div class="loader-bar"><div class="loader-progress"></div></div>
+    </div>
+  </div>
+
+  <!-- Custom Cursor (Desktop Only) -->
+  <div class="cursor-dot" id="cursor-dot" aria-hidden="true"></div>
+  <div class="cursor-outline" id="cursor-outline" aria-hidden="true"></div>
+
+  <!-- Ambient Background Effects -->
+  <div class="ambient-bg" aria-hidden="true">
+    <canvas id="particle-canvas"></canvas>
+    <div class="gradient-orb orb-1"></div>
+    <div class="gradient-orb orb-2"></div>
+    <div class="grid-overlay"></div>
+  </div>
+
+  <!-- Navigation -->
+  <header class="navbar" id="navbar">
+    <div class="container nav-container">
+      <a href="#home" class="brand-logo magnetic" data-strength="20">
+        <span class="brand-badge">&lt;/&gt;</span>
+        <span class="brand-text">DC <span class="accent-gradient">DEV</span></span>
+      </a>
+
+      <nav class="nav-links" id="nav-links">
+        <a href="#about" class="nav-link">About</a>
+        <a href="#skills" class="nav-link">Skills</a>
+        <a href="#projects" class="nav-link">Projects</a>
+        <a href="#journey" class="nav-link">Journey</a>
+        <a href="#contact" class="nav-link">Contact</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="#contact" class="btn btn-sm btn-primary magnetic" data-strength="25">
+          <span>Let's Talk</span>
+          <i data-lucide="arrow-up-right"></i>
+        </a>
+        <button class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Toggle Menu">
+          <i data-lucide="menu"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section id="home" class="hero-section">
+      <div class="container hero-grid">
+        <div class="hero-content reveal">
+          <div class="status-pill">
+            <span class="status-dot"></span>
+            <span>Available for Projects &amp; Collaborations</span>
+          </div>
+
+          <h1 class="hero-title">
+            Hey, I'm <br />
+            <span class="gradient-text-animated">Dhrubo Pal.</span>
+          </h1>
+
+          <h2 class="hero-subtitle">
+            Building Digital Experiences Through Code.
+          </h2>
+
+          <div class="typing-wrapper">
+            <span class="code-prefix">&gt;_</span>
+            <span id="typing-text" class="typing-text"></span>
+            <span class="typing-cursor">|</span>
+          </div>
+
+          <p class="hero-description">
+            I'm a passionate developer from Bangladesh focused on creating modern websites, powerful Discord bots and digital experiences. Always learning, building and pushing my limits.
+          </p>
+
+          <div class="hero-cta">
+            <a href="#projects" class="btn btn-primary magnetic" data-strength="30">
+              <span>Explore My Work</span>
+              <i data-lucide="layers"></i>
+            </a>
+            <a href="#contact" class="btn btn-secondary magnetic" data-strength="30">
+              <span>Contact Me</span>
+              <i data-lucide="send"></i>
+            </a>
+          </div>
+
+          <div class="hero-pillars">
+            <div class="pillar-item">
+              <i data-lucide="globe"></i>
+              <span>Modern Websites</span>
+            </div>
+            <div class="pillar-item">
+              <i data-lucide="bot"></i>
+              <span>Discord Bots</span>
+            </div>
+            <div class="pillar-item">
+              <i data-lucide="sparkles"></i>
+              <span>Digital Projects</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Profile Card & Floating Elements -->
+        <div class="hero-visual reveal">
+          <div class="profile-card-wrapper">
+            <!-- Floating Badges -->
+            <div class="floating-badge badge-top-left">
+              <i data-lucide="code-2"></i>
+              <div>
+                <small>Alias</small>
+                <strong>Itz_Dhrubo</strong>
+              </div>
+            </div>
+
+            <div class="floating-badge badge-bottom-right">
+              <i data-lucide="terminal"></i>
+              <div>
+                <small>Brand</small>
+                <strong>DC DEV</strong>
+              </div>
+            </div>
+
+            <!-- Profile Placeholder Frame -->
+            <div class="profile-frame glass-card">
+              <div class="profile-image-placeholder">
+                <div class="avatar-ring"></div>
+                <div class="avatar-placeholder-inner">
+                  <i data-lucide="user"></i>
+                  <span>Dhrubo Pal</span>
+                  <small>Replace with your photo</small>
+                </div>
+              </div>
+              <div class="profile-card-footer">
+                <div class="profile-meta">
+                  <span class="meta-tag"><i data-lucide="map-pin"></i> Bangladesh</span>
+                  <span class="meta-tag"><i data-lucide="hash"></i> dhrubo.prime</span>
+                </div>
+                <p class="brand-tagline">"Learning. Building. Creating."</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="section">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-tag">01 // IDENTITY</span>
+          <h2 class="section-title">A Little About Me</h2>
+        </div>
+
+        <div class="about-grid">
+          <div class="about-main glass-card reveal">
+            <p class="about-lead">
+              I'm <strong>Dhrubo Pal</strong>, also known as <span class="highlight-text">Itz_Dhrubo</span>. I'm a young developer passionate about technology, coding and building useful digital products.
+            </p>
+            <p class="about-body">
+              I enjoy developing websites, creating Discord bots and working on online communities. My journey is about continuous learning, creativity and turning ideas into reality.
+            </p>
+            <div class="about-footer-bar">
+              <div class="info-chip">
+                <span class="chip-label">Brand</span>
+                <span class="chip-val">DC DEV</span>
+              </div>
+              <div class="info-chip">
+                <span class="chip-label">Discord</span>
+                <span class="chip-val">dhrubo.prime</span>
+              </div>
+              <div class="info-chip">
+                <span class="chip-label">Base</span>
+                <span class="chip-val">Bangladesh</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="about-cards-stack">
+            <div class="feature-card glass-card reveal">
+              <div class="feature-icon blue">
+                <i data-lucide="layout"></i>
+              </div>
+              <div>
+                <h3>I Build Websites</h3>
+                <p>Clean, responsive, and modern interfaces crafted with semantic HTML, CSS, and JavaScript.</p>
+              </div>
+            </div>
+
+            <div class="feature-card glass-card reveal">
+              <div class="feature-icon purple">
+                <i data-lucide="cpu"></i>
+              </div>
+              <div>
+                <h3>I Develop Discord Bots</h3>
+                <p>Custom automation, ticket systems, and community tools built using Node.js and Discord.js v14.</p>
+              </div>
+            </div>
+
+            <div class="feature-card glass-card reveal">
+              <div class="feature-icon cyan">
+                <i data-lucide="rocket"></i>
+              </div>
+              <div>
+                <h3>I Turn Ideas Into Reality</h3>
+                <p>Managing digital projects and online communities from initial concept to live deployment.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="section">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-tag">02 // CAPABILITIES</span>
+          <h2 class="section-title">Skills &amp; Expertise</h2>
+          <p class="section-desc">Core technologies and areas I actively build with and continue to sharpen every day.</p>
+        </div>
+
+        <div class="skills-grid">
+          <!-- Web Development -->
+          <div class="skill-card glass-card reveal">
+            <div class="skill-card-header">
+              <div class="skill-icon"><i data-lucide="globe"></i></div>
+              <span class="skill-status">Active Focus</span>
+            </div>
+            <h3>Web Development</h3>
+            <ul class="skill-tags">
+              <li>Website Development</li>
+              <li>Frontend Development</li>
+              <li>Responsive Web Design</li>
+              <li>Website Customization</li>
+            </ul>
+            <div class="skill-meter" aria-hidden="true">
+              <div class="meter-track"><div class="meter-fill" style="--fill-width: 85%;"></div></div>
+            </div>
+          </div>
+
+          <!-- Discord Bot Development -->
+          <div class="skill-card glass-card reveal">
+            <div class="skill-card-header">
+              <div class="skill-icon"><i data-lucide="bot"></i></div>
+              <span class="skill-status">Core Craft</span>
+            </div>
+            <h3>Discord Bot Development</h3>
+            <ul class="skill-tags">
+              <li>Discord Bot Development</li>
+              <li>Node.js</li>
+              <li>Discord.js v14</li>
+              <li>Automation Systems</li>
+            </ul>
+            <div class="skill-meter" aria-hidden="true">
+              <div class="meter-track"><div class="meter-fill" style="--fill-width: 82%;"></div></div>
+            </div>
+          </div>
+
+          <!-- Programming -->
+          <div class="skill-card glass-card reveal">
+            <div class="skill-card-header">
+              <div class="skill-icon"><i data-lucide="code"></i></div>
+              <span class="skill-status">Foundation</span>
+            </div>
+            <h3>Programming</h3>
+            <ul class="skill-tags">
+              <li>HTML5</li>
+              <li>CSS3</li>
+              <li>JavaScript (ES6+)</li>
+              <li>Node.js Runtime</li>
+            </ul>
+            <div class="skill-meter" aria-hidden="true">
+              <div class="meter-track"><div class="meter-fill" style="--fill-width: 80%;"></div></div>
+            </div>
+          </div>
+
+          <!-- UI/UX & Design -->
+          <div class="skill-card glass-card reveal">
+            <div class="skill-card-header">
+              <div class="skill-icon"><i data-lucide="palette"></i></div>
+              <span class="skill-status">Creative</span>
+            </div>
+            <h3>UI/UX &amp; Design</h3>
+            <ul class="skill-tags">
+              <li>Website UI/UX Design</li>
+              <li>Modern Layouts</li>
+              <li>Glassmorphism &amp; Dark UI</li>
+              <li>Interactive Prototyping</li>
+            </ul>
+            <div class="skill-meter" aria-hidden="true">
+              <div class="meter-track"><div class="meter-fill" style="--fill-width: 78%;"></div></div>
+            </div>
+          </div>
+
+          <!-- Hosting & Deployment -->
+          <div class="skill-card glass-card reveal">
+            <div class="skill-card-header">
+              <div class="skill-icon"><i data-lucide="server"></i></div>
+              <span class="skill-status">Operations</span>
+            </div>
+            <h3>Hosting &amp; Deployment</h3>
+            <ul class="skill-tags">
+              <li>Hosting &amp; Deployment</li>
+              <li>Bot Uptime Setup</li>
+              <li>Domain &amp; DNS Config</li>
+              <li>Web Publishing</li>
+            </ul>
+            <div class="skill-meter" aria-hidden="true">
+              <div class="meter-track"><div class="meter-fill" style="--fill-width: 75%;"></div></div>
+            </div>
+          </div>
+
+          <!-- Community Management -->
+          <div class="skill-card glass-card reveal">
+            <div class="skill-card-header">
+              <div class="skill-icon"><i data-lucide="users"></i></div>
+              <span class="skill-status">Leadership</span>
+            </div>
+            <h3>Community Management</h3>
+            <ul class="skill-tags">
+              <li>Discord Server Setup</li>
+              <li>Server Management</li>
+              <li>Minecraft Community Projects</li>
+              <li>Digital Project Management</li>
+            </ul>
+            <div class="skill-meter" aria-hidden="true">
+              <div class="meter-track"><div class="meter-fill" style="--fill-width: 88%;"></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Featured Projects Section -->
+    <section id="projects" class="section">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-tag">03 // PORTFOLIO</span>
+          <h2 class="section-title">Featured Projects</h2>
+          <p class="section-desc">Selected websites, community platforms, and custom bot systems I've built.</p>
+        </div>
+
+        <div class="projects-grid">
+          <!-- Project 1: CORE STORE -->
+          <article class="project-card glass-card reveal">
+            <div class="project-preview preview-core">
+              <div class="preview-overlay">
+                <i data-lucide="shopping-bag"></i>
+                <span>Project Preview Placeholder</span>
+              </div>
+              <span class="project-badge">E-Commerce</span>
+            </div>
+            <div class="project-body">
+              <h3 class="project-title">CORE STORE</h3>
+              <p class="project-desc">
+                An e-commerce platform project featuring product management, a dedicated admin panel, promotional offers, and digital product services.
+              </p>
+              <div class="project-tech">
+                <span>HTML</span>
+                <span>CSS</span>
+                <span>JavaScript</span>
+                <span>Admin UI</span>
+              </div>
+              <div class="project-actions">
+                <a href="#contact" class="btn btn-sm btn-primary project-link-btn" data-project="CORE STORE" data-type="Live Demo">
+                  <i data-lucide="external-link"></i>
+                  <span>Live Demo</span>
+                </a>
+                <a href="#contact" class="btn btn-sm btn-secondary project-link-btn" data-project="CORE STORE" data-type="Source Code">
+                  <i data-lucide="github"></i>
+                  <span>Source Code</span>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 2: MC RANKED / VORTEX TIER -->
+          <article class="project-card glass-card reveal">
+            <div class="project-preview preview-mc">
+              <div class="preview-overlay">
+                <i data-lucide="swords"></i>
+                <span>Project Preview Placeholder</span>
+              </div>
+              <span class="project-badge">Gaming Community</span>
+            </div>
+            <div class="project-body">
+              <h3 class="project-title">MC RANKED / VORTEX TIER</h3>
+              <p class="project-desc">
+                A Minecraft Java PvP tier-list community and player ranking website built to organize competitive standings and community engagement.
+              </p>
+              <div class="project-tech">
+                <span>Web Design</span>
+                <span>JavaScript</span>
+                <span>Responsive UI</span>
+                <span>Minecraft PvP</span>
+              </div>
+              <div class="project-actions">
+                <a href="#contact" class="btn btn-sm btn-primary project-link-btn" data-project="MC RANKED / VORTEX TIER" data-type="Live Demo">
+                  <i data-lucide="external-link"></i>
+                  <span>Live Demo</span>
+                </a>
+                <a href="#contact" class="btn btn-sm btn-secondary project-link-btn" data-project="MC RANKED / VORTEX TIER" data-type="Source Code">
+                  <i data-lucide="github"></i>
+                  <span>Source Code</span>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 3: DISCORD BOTS -->
+          <article class="project-card glass-card reveal">
+            <div class="project-preview preview-bots">
+              <div class="preview-overlay">
+                <i data-lucide="bot"></i>
+                <span>Project Preview Placeholder</span>
+              </div>
+              <span class="project-badge">Automation</span>
+            </div>
+            <div class="project-body">
+              <h3 class="project-title">DISCORD BOTS</h3>
+              <p class="project-desc">
+                Custom Discord bot development engineered with interactive ticket systems, custom welcome flows, automation, and server management tools.
+              </p>
+              <div class="project-tech">
+                <span>Node.js</span>
+                <span>Discord.js v14</span>
+                <span>JavaScript</span>
+                <span>Automation</span>
+              </div>
+              <div class="project-actions">
+                <a href="#contact" class="btn btn-sm btn-primary project-link-btn" data-project="DISCORD BOTS" data-type="Live Demo">
+                  <i data-lucide="external-link"></i>
+                  <span>Live Demo</span>
+                </a>
+                <a href="#contact" class="btn btn-sm btn-secondary project-link-btn" data-project="DISCORD BOTS" data-type="Source Code">
+                  <i data-lucide="github"></i>
+                  <span>Source Code</span>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 4: DC DEV -->
+          <article class="project-card glass-card reveal">
+            <div class="project-preview preview-dcdev">
+              <div class="preview-overlay">
+                <i data-lucide="terminal"></i>
+                <span>Project Preview Placeholder</span>
+              </div>
+              <span class="project-badge">Brand Identity</span>
+            </div>
+            <div class="project-body">
+              <h3 class="project-title">DC DEV</h3>
+              <p class="project-desc">
+                My personal developer brand and interactive portfolio project showcasing web engineering, Discord bot creation, and digital creativity.
+              </p>
+              <div class="project-tech">
+                <span>HTML5</span>
+                <span>CSS3</span>
+                <span>Vanilla JS</span>
+                <span>UI/UX Design</span>
+              </div>
+              <div class="project-actions">
+                <a href="#home" class="btn btn-sm btn-primary">
+                  <i data-lucide="external-link"></i>
+                  <span>Live Demo</span>
+                </a>
+                <a href="#contact" class="btn btn-sm btn-secondary project-link-btn" data-project="DC DEV" data-type="Source Code">
+                  <i data-lucide="github"></i>
+                  <span>Source Code</span>
+                </a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Experience & Journey Section -->
+    <section id="journey" class="section">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-tag">04 // EVOLUTION</span>
+          <h2 class="section-title">Development Journey</h2>
+          <p class="section-desc">How my curiosity turned into hands-on building, community projects, and continuous growth.</p>
+        </div>
+
+        <div class="timeline">
+          <div class="timeline-item reveal">
+            <div class="timeline-marker"></div>
+            <div class="timeline-content glass-card">
+              <span class="timeline-phase">Phase 01</span>
+              <h3>Learning Web Development</h3>
+              <p>Started exploring how the web works by mastering HTML, CSS, and JavaScript fundamentals—focusing on clean layouts and responsive design.</p>
+            </div>
+          </div>
+
+          <div class="timeline-item reveal">
+            <div class="timeline-marker"></div>
+            <div class="timeline-content glass-card">
+              <span class="timeline-phase">Phase 02</span>
+              <h3>Building Discord Bots</h3>
+              <p>Dove into Node.js and Discord.js v14 to develop custom bots featuring ticket panels, welcome systems, and automated moderation workflows.</p>
+            </div>
+          </div>
+
+          <div class="timeline-item reveal">
+            <div class="timeline-marker"></div>
+            <div class="timeline-content glass-card">
+              <span class="timeline-phase">Phase 03</span>
+              <h3>Managing Online Communities</h3>
+              <p>Built and structured Discord servers and Minecraft community spaces, learning how technology enhances user engagement and organization.</p>
+            </div>
+          </div>
+
+          <div class="timeline-item reveal">
+            <div class="timeline-marker"></div>
+            <div class="timeline-content glass-card">
+              <span class="timeline-phase">Phase 04</span>
+              <h3>Creating Digital Projects</h3>
+              <p>Brought ideas like CORE STORE and MC RANKED / VORTEX TIER to life while launching my personal developer identity under DC DEV.</p>
+            </div>
+          </div>
+
+          <div class="timeline-item reveal">
+            <div class="timeline-marker"></div>
+            <div class="timeline-content glass-card">
+              <span class="timeline-phase">Present &amp; Beyond</span>
+              <h3>Improving Development Skills</h3>
+              <p>Continuously refining UI/UX craft, writing cleaner code, and pushing my limits with every new project I build.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="section">
+      <div class="container">
+        <div class="contact-wrapper glass-card reveal">
+          <div class="contact-info">
+            <span class="section-tag">05 // CONNECT</span>
+            <h2 class="section-title">Let's Build Something Together.</h2>
+            <p class="contact-desc">
+              Have an idea for a website, a custom Discord bot, or a digital project? Reach out directly on Discord or send a message below.
+            </p>
+
+            <div class="contact-details">
+              <div class="contact-item">
+                <div class="contact-icon"><i data-lucide="message-square"></i></div>
+                <div>
+                  <small>Discord Username</small>
+                  <div class="discord-copy-row">
+                    <strong>dhrubo.prime</strong>
+                    <button type="button" id="copy-discord-btn" class="copy-btn" title="Copy Discord Username">
+                      <i data-lucide="copy"></i>
+                      <span>Copy</span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="contact-item">
+                <div class="contact-icon"><i data-lucide="map-pin"></i></div>
+                <div>
+                  <small>Location</small>
+                  <strong>Bangladesh</strong>
+                </div>
+              </div>
+            </div>
+
+            <div class="contact-cta-buttons">
+              <button type="button" id="discord-connect-btn" class="btn btn-primary magnetic" data-strength="25">
+                <i data-lucide="gamepad-2"></i>
+                <span>Connect on Discord</span>
+              </button>
+              <a href="#contact-form" class="btn btn-secondary magnetic" data-strength="25">
+                <i data-lucide="mail"></i>
+                <span>Send a Message</span>
+              </a>
+            </div>
+
+            <!-- Social Links Placeholders -->
+            <div class="social-links">
+              <a href="#contact" class="social-btn placeholder-social" data-platform="GitHub" aria-label="GitHub Placeholder">
+                <i data-lucide="github"></i>
+              </a>
+              <a href="#contact" class="social-btn placeholder-social" data-platform="YouTube" aria-label="YouTube Placeholder">
+                <i data-lucide="youtube"></i>
+              </a>
+              <a href="#contact" class="social-btn placeholder-social" data-platform="Instagram" aria-label="Instagram Placeholder">
+                <i data-lucide="instagram"></i>
+              </a>
+              <a href="#contact" class="social-btn placeholder-social" data-platform="X / Twitter" aria-label="Twitter Placeholder">
+                <i data-lucide="twitter"></i>
+              </a>
+            </div>
+          </div>
+
+          <!-- Interactive Contact Form -->
+          <form id="contact-form" class="contact-form">
+            <div class="form-group">
+              <label for="name">Your Name</label>
+              <input type="text" id="name" name="name" placeholder="Enter your name" required />
+            </div>
+
+            <div class="form-group">
+              <label for="discord-tag">Your Discord or Email</label>
+              <input type="text" id="discord-tag" name="discord-tag" placeholder="e.g. username or you@example.com" required />
+            </div>
+
+            <div class="form-group">
+              <label for="project-type">What do you want to build?</label>
+              <select id="project-type" name="project-type">
+                <option value="Website Development">Website Development</option>
+                <option value="Discord Bot Development">Custom Discord Bot</option>
+                <option value="Server Setup & Management">Discord Server Setup</option>
+                <option value="Collaboration">Collaboration / Other</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="message">Project Details</label>
+              <textarea id="message" name="message" rows="4" placeholder="Tell me about your idea..." required></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-full">
+              <span>Send Message</span>
+              <i data-lucide="send"></i>
+            </button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-content">
+      <div class="footer-brand">
+        <span class="brand-text">DC <span class="accent-gradient">DEV</span></span>
+        <p class="footer-tagline">Learning. Building. Creating.</p>
+      </div>
+      <p class="footer-copy">
+        &copy; <span id="current-year"></span> Dhrubo Pal (Itz_Dhrubo). Crafted in Bangladesh.
+      </p>
+    </div>
+  </footer>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <!-- Scripts -->
+  <script src="script.js"></script>
+</body>
+</html>
